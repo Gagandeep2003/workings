@@ -22,7 +22,8 @@
     "validate:bundle": "tsx scripts/report-bundle.ts",
     "monetization:check": "tsx scripts/monetization-check.ts",
     "validate": "npm run validate:registry && npm run validate:env && npm run validate:seo && npm run validate:a11y && npm run validate:secrets && npm run validate:bundle",
-    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run validate"
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run validate",
+    "validate:seo:http": "tsx scripts/validate-seo-http.ts"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
