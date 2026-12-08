@@ -103,10 +103,8 @@ function tokenScore(q: string, p: Prepared): number {
   );
 }
 
-export function search(entries: SearchEntry[], query: string, limit = 8): SearchEntry[] {
-  const norm = normalize(query);
-  if (norm.length === 0) return [];
-  const required = tokenize(query).filter((t) => !STOP.has(t) && !/^\d+$/.test(t) && t.length >= 1);
+function searchAll(entries: SearchEntry[], norm: string): SearchEntry[] {
+  const required = tokenize(norm).filter((t) => !STOP.has(t) && !/^\d+$/.test(t) && t.length >= 1);
   const results: { e: SearchEntry; score: number; idx: number }[] = [];
   prepare(entries).forEach((p, idx) => {
     let score = 0;
@@ -135,7 +133,29 @@ export function search(entries: SearchEntry[], query: string, limit = 8): Search
     results.push({ e: p.entry, score, idx });
   });
   results.sort((a, b) => b.score - a.score || a.idx - b.idx);
-  return results.slice(0, limit).map((r) => r.e);
+  return results.map((r) => r.e);
+}
+
+// Results for a query depend only on the entries and the query, so they are cached per entries array.
+const queryCache = new WeakMap<SearchEntry[], Map<string, SearchEntry[]>>();
+function cachedSearchAll(entries: SearchEntry[], norm: string): SearchEntry[] {
+  let byQuery = queryCache.get(entries);
+  if (!byQuery) {
+    byQuery = new Map();
+    queryCache.set(entries, byQuery);
+  }
+  let hit = byQuery.get(norm);
+  if (!hit) {
+    hit = searchAll(entries, norm);
+    byQuery.set(norm, hit);
+  }
+  return hit;
+}
+
+export function search(entries: SearchEntry[], query: string, limit = 8): SearchEntry[] {
+  const norm = normalize(query);
+  if (norm.length === 0) return [];
+  return cachedSearchAll(entries, norm).slice(0, limit);
 }
 
 /** Group results by category for display. */
