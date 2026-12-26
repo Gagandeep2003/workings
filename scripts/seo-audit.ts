@@ -26,10 +26,19 @@ const expectedIndexable = new Set<string>([
 ]);
 const NOINDEX = new Set(["/search", "/dev/monetization"]);
 
+type AuditPage = {
+  route: string; status: string; title: string; description: string;
+  titleLength: number; descLength: number; canonical: string;
+  expectedCanonical: string; canonicalMatch: boolean; canonicalCount: number;
+  robotsMeta: string; noindex: boolean; h1Count: number; ogUrl: string;
+  issues: string[];
+};
+type AuditIssue = { route: string; severity: string; message: string };
+
 const results = {
   timestamp: new Date().toISOString(),
   baseUrl,
-  pages: [] as Record<string, unknown>[],
+  pages: [] as AuditPage[],
   summary: {
     totalPages: pages.length,
     indexablePages: 0,
@@ -39,7 +48,7 @@ const results = {
     errors: 0,
     warnings: 0,
   },
-  issues: [] as Record<string, unknown>[],
+  issues: [] as AuditIssue[],
 };
 
 for (const { route, html } of pages) {
