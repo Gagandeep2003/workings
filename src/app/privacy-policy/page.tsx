@@ -16,7 +16,7 @@ export default function Privacy() {
       <ul>
         <li>There are no accounts, no sign-up and no payment.</li>
         <li>What you type into a calculator or developer tool is processed in your browser. It is not sent to us or stored on a server.</li>
-        <li>We don’t set cookies of our own and don’t use your browser’s local storage.</li>
+        <li>We don’t set cookies of our own. Your browser’s local storage holds only your theme choice and, on tools where you switch it on, your last inputs — it never leaves your device.</li>
         <li>{m.analyticsEnabled ? "We use privacy-friendly analytics that count visits and tool use without recording what you enter." : "At the moment this site doesn’t use analytics."} {m.adsenseEnabled ? "Advertising is shown and can involve cookies (see below)." : "At the moment it doesn’t show ads that use cookies."}</li>
       </ul>
       <h2>What stays on your device</h2>

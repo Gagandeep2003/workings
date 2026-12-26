@@ -4,8 +4,8 @@
  * Generates: seo-audit-output/seo-baseline.json, seo-url-inventory.csv, seo-issues.csv, seo-redirects.csv, seo-indexability.csv
  */
 import { builtPages, requireBuild } from "./lib";
-import { TOOLS, toolPath, CATEGORIES } from "../src/tools/registry";
-import { STATIC_PAGES, SITE, absoluteUrl, CANONICAL_ORIGIN } from "../src/lib/site";
+import { TOOLS, toolPath } from "../src/tools/registry";
+import { STATIC_PAGES, SITE } from "../src/lib/site";
 import { CATEGORIES as CATS } from "../src/tools/categories";
 import * as cheerio from "cheerio";
 import fs from "node:fs";
@@ -29,7 +29,7 @@ const NOINDEX = new Set(["/search", "/dev/monetization"]);
 const results = {
   timestamp: new Date().toISOString(),
   baseUrl,
-  pages: [] as any[],
+  pages: [] as Record<string, unknown>[],
   summary: {
     totalPages: pages.length,
     indexablePages: 0,
@@ -39,7 +39,7 @@ const results = {
     errors: 0,
     warnings: 0,
   },
-  issues: [] as any[],
+  issues: [] as Record<string, unknown>[],
 };
 
 for (const { route, html } of pages) {

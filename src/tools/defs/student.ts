@@ -4,6 +4,7 @@ import { numberField, opts, percentField, selectField, textareaField } from "../
 const student = group({ category: "student", engineModule: "student/marks", tags: ["student", "exam"], disclaimer: "education" }, [
   {
     id: "marks-percentage-calculator",
+    lastModified: "2026-12-26",
     icon: "clipboard-check",
     title: "Marks Percentage Calculator",
     h1: "Marks Percentage Calculator",
@@ -27,13 +28,20 @@ const student = group({ category: "student", engineModule: "student/marks", tags
     howItWorks: [
       "450 out of 500 is 450 ÷ 500 = 0.9, or 90%. To go backwards, 85% of 600 is 0.85 × 600 = 510 marks. For several subjects the tool adds up every mark obtained and every maximum, then divides — so a subject out of 200 counts for twice as much as one out of 100, which matches how boards total marks.",
       "If your result is a CGPA rather than marks, use [[cgpa-to-percentage-calculator]]. To see what you need in the next exam to reach a target, try [[required-marks-calculator]], and if parts of the grade have different weights use [[weighted-marks-calculator]]. The underlying sum is the same as the [[percentage-calculator]].",
+      "The same formula plans what you still need. Suppose four subjects out of 100 are done with 340 marks in total and you want 90% across five subjects: you need 450 out of 500 overall, so the last subject must give you 110 — impossible. Knowing that early lets you reset the target; [[required-marks-calculator]] does this for weighted coursework."
     ],
     examples: [{ title: "450 out of 500", inputs: { mode: "percentage", obtained: "450", total: "500" } }, { title: "Three subjects", inputs: { mode: "subjects", subjects: "78/100\n85/100\n92/100" } }],
     assumptions: ["Percentages are rounded to two decimal places for display; institutions may round differently.", "Marks can have decimals."],
+    faqs: [
+      { q: "Why is averaging subject percentages sometimes wrong?", a: "Because subjects can carry different maximum marks. Scoring 90/100 and 50/200 averages to 70% if you average the percentages, but overall you scored 140 out of 300, which is 46.7%. Add the marks first, then divide — that is what the subjects mode above does." },
+      { q: "What is the difference between percentage and percentile?", a: "Percentage is your score out of the maximum marks. Percentile compares you with other candidates: a 90th percentile means you scored better than about 90% of them, whatever your marks were. Competitive exams often report percentile, while school report cards report percentage." },
+      { q: "Does best-of-five apply to my percentage?", a: "Only if your board or the institution you are applying to says so. Some boards and colleges count the best five subjects, others count all subjects or specific ones. Check the rule for your case, then enter only the subjects that count in the subjects mode." },
+    ],
     relatedTools: ["percentage-calculator", "cgpa-to-percentage-calculator", "required-marks-calculator", "weighted-marks-calculator", "exam-score-calculator", "attendance-percentage-calculator", "mock-test-tracker"],
   },
   {
     id: "attendance-percentage-calculator",
+    lastModified: "2026-12-26",
     icon: "user-check",
     title: "Attendance Percentage Calculator",
     h1: "Attendance Percentage Calculator",
@@ -55,9 +63,15 @@ const student = group({ category: "student", engineModule: "student/marks", tags
     howItWorks: [
       "30 classes attended out of 40 held is 30 ÷ 40 × 100 = 75%. The tool compares the result with the minimum you set and tells you how many percentage points you are short, if any.",
       "Institutions treat medical leave, duty leave and rounding differently — some round 74.5% up to 75%. This tool shows the plain figure, so check your rules. To plan ahead, see how many more classes you must attend, or can miss, with the [[required-attendance-calculator]]. Your marks percentage is on [[marks-percentage-calculator]].",
+      "Attendance moves faster than it feels late in the term. At 45 classes attended out of 60 you are exactly at 75%, but missing the next three drops you to 45 out of 63, about 71.4%. The [[required-attendance-calculator]] works out how many classes in a row you must attend to climb back, or how many you can still afford to miss."
     ],
     examples: [{ title: "30 of 40 classes", inputs: { attended: "30", total: "40", target: "75" } }],
     assumptions: ["No rounding up is applied to the percentage."],
+    faqs: [
+      { q: "Is 74.5% rounded up to 75%?", a: "It depends on your institution. Some round to the nearest whole percent, some truncate, and some compare the exact figure. This calculator shows the unrounded percentage, so if you are just below the line, confirm your college's rounding rule before assuming you are safe." },
+      { q: "Are theory and practical classes counted together?", a: "Often they are tracked separately, and you may need the minimum in each. If your institution does that, run this calculator once for theory and once for practicals rather than combining them into one figure that could hide a shortage in one of them." },
+      { q: "Do medical or duty leave count as present?", a: "Rules vary: some institutions add approved medical or duty leave to classes attended, others remove those classes from the total, and some do neither. Use the counts your institution officially records, and keep the supporting documents they ask for." },
+    ],
     relatedTools: ["required-attendance-calculator", "marks-percentage-calculator", "exam-score-calculator", "percentage-calculator"],
   },
   {
@@ -174,6 +188,7 @@ const student = group({ category: "student", engineModule: "student/marks", tags
 const grades = group({ category: "student", engineModule: "student/grades", tags: ["gpa", "cgpa", "grades"], disclaimer: "education" }, [
   {
     id: "cgpa-calculator",
+    lastModified: "2026-12-26",
     icon: "graduation-cap",
     title: "CGPA Calculator",
     h1: "CGPA Calculator",
@@ -194,13 +209,20 @@ const grades = group({ category: "student", engineModule: "student/grades", tags
     howItWorks: [
       "With SGPAs of 8.2, 7.9, 8.5 and 9.0 the simple average is 33.6 ÷ 4 = 8.40. If the semesters carried 20, 22, 24 and 18 credits, the credit-weighted CGPA is 8.38 — slightly lower because the weaker semester had more credits. Most universities report the credit-weighted figure, so add credits whenever you have them.",
       "To convert a CGPA into a percentage use [[cgpa-to-percentage-calculator]] — the rule depends on your university. To compute a single semester's grade from subject grades use [[sgpa-calculator]]; for the US-style 4.0 scale see [[gpa-calculator]].",
+      "A worked check: SGPAs of 8.0, 8.4, 7.8 and 8.6 with 24, 24, 22 and 22 credits give credit points of 192 + 201.6 + 171.6 + 189.2 = 754.4 over 92 credits, a CGPA of about 8.20. The simple average is also 8.20 here only because the credits are similar — try uneven credits to see the gap open up."
     ],
     examples: [{ title: "Four semesters with credits", inputs: { scale: "10", sgpas: "8.2, 7.9, 8.5, 9.0", credits: "20, 22, 24, 18" } }],
     assumptions: ["Result is rounded to two decimal places. Some institutions truncate instead — follow your own rule.", "Up to 20 semesters."],
+    faqs: [
+      { q: "How much can later semesters improve my CGPA?", a: "Less than most students hope, because every semester already counted stays in the average. Four semesters at 7.0 followed by two at 9.0 (equal credits) give a CGPA of 7.67, and even two perfect 10s would only reach 8.0. Early semesters are worth taking seriously." },
+      { q: "Do credits really change the CGPA?", a: "Yes, when semesters carry different credits. A weak semester with more credits pulls the CGPA down more than a weak semester with fewer. If your university weights by credits — most do — enter them; the simple average can be off by a few hundredths, which matters at cut-off boundaries." },
+      { q: "Is CGPA rounded or truncated?", a: "Both practices exist. This tool rounds to two decimal places; some universities truncate, so 8.379 might appear as 8.37 on your marksheet instead of 8.38. For applications, always quote the figure your university printed." },
+    ],
     relatedTools: ["cgpa-to-percentage-calculator", "sgpa-calculator", "gpa-calculator", "percentage-to-cgpa-calculator", "weighted-average-calculator", "marks-percentage-calculator"],
   },
   {
     id: "cgpa-to-percentage-calculator",
+    lastModified: "2026-12-26",
     icon: "arrow-right-left",
     reviewal: "periodic",
     title: "CGPA to Percentage Calculator",
@@ -228,10 +250,17 @@ const grades = group({ category: "student", engineModule: "student/grades", tags
     examples: [{ title: "8.5 CGPA with the CBSE multiplier", inputs: { cgpa: "8.5", method: "cbse", multiplier: "", offset: "" } }],
     assumptions: ["10-point scale only.", "The × 9.5 factor is the multiplier CBSE publishes for its own grading; it is offered here as a common default, not as a rule that applies to every institution."],
     regulatory: { region: "India (CBSE)", appliesTo: "CBSE grade-point conversion multiplier of 9.5", effectiveFrom: "2017-01-01", reviewedOn: "2026-10-03", sources: [{ label: "CBSE — official site (check the current circular on CGPA to percentage)", url: "https://www.cbse.gov.in/" }, { label: "Published summary of the 9.5 rule", url: "https://www.vedantu.com/study-abroad/calculate-cgpa-to-percentage" }], note: "Other institutions' rules weren't included because published sources disagree. Effective date is approximate." },
+    faqs: [
+      { q: "Why does a 10 CGPA become 95%, not 100%?", a: "Because CBSE's multiplier is 9.5, so even a perfect 10 converts to 95%. The factor was chosen so the converted percentage resembles the marks students typically scored. It is an indicative conversion, not a claim that you scored 95% of the marks." },
+      { q: "Which formula should I use on a job or admission form?", a: "The one the form or your institution specifies. If a form asks for percentage and your marksheet shows CGPA, look for instructions on the form first, then your university's conversion rule. Using × 10 when your university prescribes × 9.5 can look like inflating your score." },
+      { q: "What is a conversion certificate, and do I need one?", a: "It is a letter from your board or university stating the formula they use to convert CGPA to percentage. Employers and foreign universities often ask for it because formulas differ. This calculator can show the arithmetic, but the institution's certificate is the document that settles disputes." },
+      { q: "How different are the common formulas?", a: "Noticeably. A CGPA of 9.2 is 87.4% with the CBSE × 9.5 rule and 92% with × 10 — a gap of 4.6 percentage points from the same grade. That is why picking the right method above matters more than the arithmetic." },
+    ],
     relatedTools: ["percentage-to-cgpa-calculator", "cgpa-calculator", "sgpa-calculator", "marks-percentage-calculator", "gpa-calculator"],
   },
   {
     id: "percentage-to-cgpa-calculator",
+    lastModified: "2026-12-26",
     icon: "arrow-left-right",
     title: "Percentage to CGPA Calculator",
     h1: "Percentage to CGPA Calculator",
@@ -253,11 +282,17 @@ const grades = group({ category: "student", engineModule: "student/grades", tags
     howItWorks: [
       "If a board converts CGPA to a percentage by multiplying by 9.5, dividing by 9.5 gets back: 80.75% ÷ 9.5 = 8.5. An exact percentage doesn't always map to a CGPA that your institution would actually award, since real CGPAs come from grade points, not from percentages, so treat the result as an equivalent rather than an official grade.",
       "Admission forms that ask for a CGPA when you only have a percentage usually say which rule to use; use that one. See [[cgpa-to-percentage-calculator]] for the forward conversion and its caveats, and [[cgpa-calculator]] to compute a CGPA from semester grades.",
+      "Notice how the choice of rule changes the answer: 76% is a CGPA of 8.0 under the CBSE ÷ 9.5 rule but 7.6 under ÷ 10. A common mistake is converting percentage to CGPA with one rule and back with another, which quietly changes the number. Use the same rule in both directions, as the [[cgpa-to-percentage-calculator]] does."
     ],
     examples: [{ title: "80.75% with the CBSE rule", inputs: { percentage: "80.75", method: "cbse", multiplier: "", offset: "" } }],
     assumptions: ["10-point scale only.", "Shows an equivalent value — official CGPA comes from your institution's grade points."],
     reviewal: "periodic",
     regulatory: { region: "India (CBSE)", appliesTo: "Reverse of the CBSE grade-point conversion multiplier of 9.5", effectiveFrom: "2017-01-01", reviewedOn: "2026-10-03", sources: [{ label: "CBSE — official site (check the current circular on CGPA to percentage)", url: "https://www.cbse.gov.in/" }, { label: "Published summary of the 9.5 rule", url: "https://www.vedantu.com/study-abroad/calculate-cgpa-to-percentage" }], note: "Other institutions' rules weren't included because published sources disagree. Effective date is approximate." },
+    faqs: [
+      { q: "What if my percentage converts to a CGPA above 10?", a: "That happens with the CBSE rule above 95%: 97% ÷ 9.5 ≈ 10.21, but a 10-point CGPA cannot exceed 10. Cap it at 10, and if a form is involved, check whether it expects the × 10 rule instead, which keeps 97% at 9.7." },
+      { q: "I have marks, not a percentage. What do I do first?", a: "Convert your marks to a percentage with the [[marks-percentage-calculator]] — total marks obtained divided by total maximum marks, times 100 — and then enter that percentage here. Skipping the first step and dividing marks directly by 9.5 gives a meaningless number." },
+      { q: "Is the converted CGPA my official CGPA?", a: "No. A real CGPA comes from grade points awarded subject by subject, weighted by credits. This reverse conversion only gives an equivalent value for forms that ask for one, using the rule you select. Your institution's record remains the official figure." },
+    ],
     relatedTools: ["cgpa-to-percentage-calculator", "cgpa-calculator", "marks-percentage-calculator", "gpa-calculator", "sgpa-calculator"],
   },
   {

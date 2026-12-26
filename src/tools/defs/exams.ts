@@ -13,6 +13,7 @@ const sectionInputs = (sections: readonly { id: string; label: string }[]) =>
 const ssc = group({ category: "exams", engineModule: "exams/ssc", tags: ["ssc", "exam", "india"], reviewal: "periodic", disclaimer: "exam", commercialIntent: "medium", affiliateProfile: { categories: ["exam-prep"], maxItems: 1 } }, [
   {
     id: "ssc-cgl-tier-1-score-calculator",
+    lastModified: "2026-12-26",
     icon: "award",
     title: "SSC CGL Tier 1 Score Calculator",
     h1: "SSC CGL Tier-I Score Calculator (2025 Pattern)",
@@ -47,10 +48,17 @@ const ssc = group({ category: "exams", engineModule: "exams/ssc", tags: ["ssc", 
       ],
       note: "Scheme confirmed from secondary summaries of the notification dated 9 June 2025; the official notice is the authority. Effective date is the notification date.",
     },
+    faqs: [
+      { q: "How many wrong answers cancel out one correct answer?", a: "Four. A correct answer adds 2 marks and each wrong answer subtracts 0.5, so 4 × 0.5 = 2. That is also why accuracy matters more than attempting everything: a section with many guesses can add less than a smaller, cleaner attempt." },
+      { q: "Is this my final SSC CGL score?", a: "No. It is the raw Tier-I score computed from the answer counts you enter. SSC can normalise marks when the paper runs in several shifts and publishes cut-offs afterwards, and Tier-II is a separate stage that this page does not model." },
+      { q: "Where should I get the correct and wrong counts from?", a: "Use the official answer key and your recorded responses when they are available, counting each section separately. If a question is later dropped or credited after challenges, recount with the revised key, because your raw score changes with it." },
+      { q: "Which year's pattern does this use?", a: "The 2025 Tier-I pattern: four sections of 25 questions, +2 per correct answer and −0.5 per wrong one, out of 200. If your notification cycle uses a different scheme, check the official notice and use the generic [[exam-score-calculator]] with those rules instead." },
+    ],
     relatedTools: ["ssc-chsl-tier-1-score-calculator", "exam-score-calculator", "marks-percentage-calculator", "required-marks-calculator", "percentage-calculator", "ssc-mts-score-calculator", "target-score-planner"],
   },
   {
     id: "ssc-chsl-tier-1-score-calculator",
+    lastModified: "2026-12-26",
     icon: "notebook-pen",
     title: "SSC CHSL Tier 1 Score Calculator",
     h1: "SSC CHSL Tier-I Score Calculator (2025 Pattern)",
@@ -84,6 +92,12 @@ const ssc = group({ category: "exams", engineModule: "exams/ssc", tags: ["ssc", 
       ],
       note: "Scheme confirmed from secondary summaries of the 2025 notification (released 27 May 2025); the official notice is the authority.",
     },
+    faqs: [
+      { q: "Does the order of sections affect my score?", a: "No. English, General Intelligence, Quantitative Aptitude and General Awareness are each worth 50 marks, so only your correct and wrong counts matter, not the order you attempted them in. The section table simply shows where the marks came from." },
+      { q: "What does a wrong answer really cost me?", a: "Half a mark is deducted, and you also lose the 2 marks a correct answer would have earned — a swing of 2.5 marks compared with getting it right. Four wrong answers wipe out the gain from one correct answer." },
+      { q: "Can this tell me whether I will clear the cut-off?", a: "No. It totals your raw marks from your own counts. Cut-offs are decided by SSC after the exam, marks may be normalised across shifts, and Tier-II is not included, so treat the result as an estimate of raw performance only." },
+      { q: "My mock test uses a different marking scheme. What should I do?", a: "Use the [[exam-score-calculator]], where you can set the marks and penalty yourself. This page is fixed to the 2025 CHSL Tier-I scheme of +2 and −0.5 across 100 questions." },
+    ],
     relatedTools: ["ssc-cgl-tier-1-score-calculator", "exam-score-calculator", "marks-percentage-calculator", "required-marks-calculator", "percentage-calculator", "ssc-mts-score-calculator", "banking-prelims-score-calculator"],
   },
 ]);

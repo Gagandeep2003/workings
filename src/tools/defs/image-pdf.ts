@@ -20,6 +20,7 @@ const files = (component: ClientComponent, preset?: string): Parameters<typeof g
 const images = [
   {
     id: "image-compressor",
+    lastModified: "2026-12-26",
     ...files("image-compressor"),
     icon: "image-minus",
     title: "Image Compressor",
@@ -58,6 +59,10 @@ const images = [
       { q: "Why did a file not get smaller?", a: "Some files are already optimised, and re-encoding can even make them larger. In that case the tool returns the original file and says so. Try a lower quality, WebP, or a smaller maximum dimension." },
       { q: "Can I compress many images at once?", a: "Yes, up to 50 at a time, and download them together as one ZIP file." },
       { q: "Does it work for PNG?", a: "Yes. PNG is lossless, so the tool reduces the colour palette to shrink it. This suits logos and screenshots; for photos, JPG or WebP will be much smaller." },
+      { q: "My form needs both a KB limit and exact pixel dimensions. Which tool should I use?", a: "Use this compressor for the file-size limit, but set the dimensions first with the [[image-resizer]] or, for application-form photographs, the [[passport-photo-resizer]]. Shrinking only the KB can leave a picture with the wrong width and height for the form." },
+      { q: "Should I save as JPG or WebP?", a: "WebP usually gives a smaller file at similar quality and is fine for websites and modern apps. JPG is the safer choice when the file must open in older software, office documents or strict upload forms that list accepted formats." },
+      { q: "Does compression remove location and camera information?", a: "Yes. Re-encoding the picture drops EXIF metadata such as GPS position and camera details, which is worth knowing before sharing a photo publicly. Keep the untouched original if you need that information later." },
+      { q: "Can I compress an already compressed image again?", a: "You can, but each lossy pass discards more detail, so quality falls faster than the file shrinks. It is better to start again from the original and choose a lower quality or target size in one step." },
     ],
     relatedTools: ["image-resizer", "image-converter", "passport-photo-resizer", "jpg-to-pdf", "pdf-compressor"],
   },
@@ -235,6 +240,7 @@ const images = [
 const pdfs = [
   {
     id: "jpg-to-pdf",
+    lastModified: "2026-12-26",
     ...files("jpg-to-pdf"),
     icon: "file-output",
     title: "JPG to PDF Converter",
@@ -272,11 +278,16 @@ const pdfs = [
       { q: "Can I choose A4 or Letter?", a: "Yes. You can also choose A3, A5, Legal, or make each page match its picture exactly." },
       { q: "How do I make the PDF smaller?", a: "Tick “Make the PDF smaller”, or compress the pictures first with the image compressor. You can also run the finished PDF through the PDF compressor." },
       { q: "Are my pictures uploaded?", a: "No. The PDF is created in your browser and your pictures never leave your device." },
+      { q: "Will the text in my scanned pages be searchable in the PDF?", a: "No. The PDF contains pictures of the pages, and this tool does no text recognition (OCR), so words cannot be selected, searched or copied. It is best for submitting scans and photographs as one tidy file." },
+      { q: "What happens if my pictures mix portrait and landscape?", a: "With orientation set to Automatic, each page follows its picture, so a landscape photo gets a landscape page instead of being squeezed into a portrait one. Check the preview before downloading if the pages must all match." },
+      { q: "How do I get numbered scans in the right order?", a: "Use the sort-by-file-name option if your scans are named in sequence, then adjust any stragglers with the up and down arrows. The list order you see is exactly the page order in the finished PDF." },
+      { q: "Do transparent PNGs stay transparent?", a: "Yes, PNG transparency is preserved in the PDF. If the page behind a transparent area matters for printing, check the preview, because different viewers show transparency against different backgrounds." },
     ],
     relatedTools: ["merge-pdf", "split-pdf", "pdf-compressor", "image-compressor", "image-resizer"],
   },
   {
     id: "merge-pdf",
+    lastModified: "2026-12-26",
     ...files("pdf-merge"),
     icon: "merge",
     title: "Merge PDF",
@@ -314,6 +325,10 @@ const pdfs = [
       { q: "Can I merge password-protected PDFs?", a: "Yes, if you know the password: enter it on that file's row. The merged file is not password-protected." },
       { q: "Will bookmarks and form fields be kept?", a: "No. The pages' visible content is kept, but bookmarks, fillable form fields and digital signatures are not carried over." },
       { q: "Is there a limit on file size?", a: "Up to 30 files and 300 MB in total, because the work is done in your browser's memory." },
+      { q: "Can I remove or reorder single pages while merging?", a: "Merging reorders whole files, not the pages inside them. If one document contains pages you do not want, take them out first with [[split-pdf]], then merge the cleaned file with the rest." },
+      { q: "Why is the merged file not much smaller than the originals?", a: "Merging copies page content rather than compressing it, so the result is roughly the sum of its parts. Run the finished document through the [[pdf-compressor]] if an upload limit is the problem." },
+      { q: "What happens to a digitally signed PDF?", a: "Its pages merge like any others, but the signature will no longer show as valid because the document has changed. Keep the signed original separately whenever the signature itself matters, such as for contracts or official records." },
+      { q: "One of my files shows an error. Can I still merge the rest?", a: "Yes. A damaged file or something that is not really a PDF is flagged on its own row and left out, so remove it and merge the remaining files." },
     ],
     relatedTools: ["split-pdf", "jpg-to-pdf", "pdf-compressor", "image-compressor", "passport-photo-resizer"],
   },
@@ -361,6 +376,7 @@ const pdfs = [
   },
   {
     id: "pdf-compressor",
+    lastModified: "2026-12-26",
     ...files("pdf-compress"),
     icon: "file-archive",
     title: "PDF Compressor",
@@ -398,6 +414,10 @@ const pdfs = [
       { q: "Will compression make the text unreadable?", a: "In the default mode only pictures are re-compressed and text stays sharp. In Maximum mode, pages become pictures, which look the same but cannot be selected or searched." },
       { q: "Is my PDF uploaded?", a: "No. Compression runs in your browser and the file never leaves your device." },
       { q: "Does it work on scanned PDFs?", a: "Yes, scanned PDFs are mostly pictures, so they usually shrink well. It does not perform OCR, so the text will not become searchable." },
+      { q: "Should I use “keep text” or Maximum mode?", a: "Start with the default keep-text mode: it re-compresses the pictures and leaves text, fonts and links untouched. Choose Maximum only when you need the smallest possible file, such as a scanned document for a strict upload limit, because pages become pictures and text can no longer be selected." },
+      { q: "My PDF is password-protected. What happens to the output?", a: "Enter the password to open it, and the compressed copy is saved without password protection. Treat the result as an unprotected document and store or share it accordingly." },
+      { q: "Why could the tool not reach my target size in KB?", a: "Some files are mostly text and vector graphics, with few or no pictures to shrink, and already-optimised PDFs have little left to give. Removing unneeded pages with [[split-pdf]] before compressing often helps more than stronger settings." },
+      { q: "Are links and bookmarks kept?", a: "In keep-text mode, links and the document structure are left alone because only pictures are replaced. In Maximum mode the pages are redrawn as images, so links stop working." },
     ],
     relatedTools: ["merge-pdf", "split-pdf", "jpg-to-pdf", "image-compressor", "passport-photo-resizer"],
   },
@@ -490,6 +510,7 @@ const pdfs = [
 const qr = [
   {
     id: "qr-code-generator",
+    lastModified: "2026-12-26",
     ...files("qr-generator", "general"),
     category: "developer" as const,
     adProfile: "minimal" as const, // pre-existing developer tool: keeps the developer category rule (minimal ads)
@@ -530,6 +551,10 @@ const qr = [
       { q: "Why won't my QR code scan?", a: "Common causes are low contrast, inverted colours, too little margin, a printed size that is too small, or too much content. Use dark squares on a light background and test before printing." },
       { q: "Is my content uploaded?", a: "No. The code is generated in your browser and the content never leaves your device." },
       { q: "Can I make a QR code for a contact or Wi-Fi?", a: "Yes. Choose Contact card or Wi-Fi network from the content type list, fill in the details, and download the code." },
+      { q: "Can I change where the code points after printing it?", a: "No. These are static codes: the link or text is stored in the squares themselves, so there is nothing to edit or track later. If the destination may change, point the code at a page you control and update that page instead." },
+      { q: "How big should a printed code be?", a: "It depends on scanning distance and how dense the code is, but keep the white margin around it and avoid printing very small. Download the SVG for print so edges stay sharp at any size, and always test the printed copy with a phone camera." },
+      { q: "Why does a longer link make a harder-to-scan code?", a: "More content needs more squares in the same space, so each square gets smaller and cameras struggle, especially from a distance or in poor light. Shorter content, and a lower error-correction level, keep the pattern simpler." },
+      { q: "Can I use my brand colours?", a: "Yes, as long as the code stays much darker than its background. The tool warns about low contrast and inverted light-on-dark codes, which many scanners cannot read at all." },
     ],
     relatedTools: ["wifi-qr-code-generator", "upi-qr-code-generator", "url-encode-decode", "base64-encode-decode", "image-converter"],
   },

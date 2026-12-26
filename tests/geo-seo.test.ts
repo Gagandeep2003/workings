@@ -135,7 +135,7 @@ describe("structured data tells the truth", () => {
     expect(old.datePublished).toBeUndefined();
     const fresh = graph(TOOL_BY_ID.get("neet-ug-marks-calculator")!).find((n) => n["@type"] === "WebApplication")!;
     expect(fresh.datePublished).toBe("2026-10-13");
-    expect(fresh.dateModified).toBe("2026-10-13");
+    expect(fresh.dateModified).toBe("2026-12-26"); // content revised 26 Dec 2026 (FAQs added)
   });
   it("publishes a publisher entity only when the owner has configured one", () => {
     expect(SITE.operatorName).toBe(""); // test environment has none configured

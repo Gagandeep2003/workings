@@ -7,7 +7,7 @@ import "../styles/base.css";
 import "../styles/components.css";
 import "../styles/files.css";
 import { SITE } from "@/lib/site";
-import { getMonetization, getPublicMonetization } from "@/config/monetization";
+import { adsensePublisherId, getMonetization, getPublicMonetization } from "@/config/monetization";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConfigurator } from "@/components/Analytics";
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   referrer: "strict-origin-when-cross-origin",
   formatDetection: { telephone: false, email: false, address: false },
+  // AdSense site-verification meta, emitted only once a publisher id is configured.
+  ...(adsensePublisherId() ? { other: { "google-adsense-account": adsensePublisherId() } } : {}),
 };
 
 export const viewport: Viewport = {

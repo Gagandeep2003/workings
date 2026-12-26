@@ -35,6 +35,7 @@ const percentage = group({ category: "math", engineModule: "math/percentage", ta
       "To find a percentage of a number, divide the percentage by 100 and multiply. 15% of 200 is 0.15 × 200 = 30. To find what percentage one number is of another, divide the part by the total and multiply by 100: 30 out of 200 is 30 ÷ 200 × 100 = 15%.",
       "If you know a part and the percentage it represents, divide the part by the percentage (as a decimal) to get the whole: 30 is 15% of 30 ÷ 0.15 = 200.",
       "To compare a value before and after a change use [[percentage-change-calculator]]; to add or remove a percentage from a price see [[percentage-increase-calculator]] and [[percentage-decrease-calculator]].",
+      "Percentages applied one after another do not simply add up, because each one acts on a new amount. A price of 1,000 that rises 10% becomes 1,100; a 10% fall after that removes 110, leaving 990 — a net loss of 1%, not back where it started. The same trap catches successive discounts: 20% off followed by a further 10% off is a 28% discount overall, not 30%.",
     ],
     examples: [
       { title: "15% of 200", inputs: { mode: "of", p: "15", x: "200" } },
@@ -42,7 +43,14 @@ const percentage = group({ category: "math", engineModule: "math/percentage", ta
       { title: "30 is 15% of what?", inputs: { mode: "whole", part2: "30", pct2: "15" } },
     ],
     assumptions: ["Results are shown to at most 6 decimal places (percentages to 4) and trailing zeros are dropped.", "Negative numbers are allowed and follow the same formulas."],
-    faqs: [{ q: "How do I calculate a percentage of a number without a calculator?", a: "Find 10% by moving the decimal point one place left, then build up: 5% is half of that, 1% is a tenth. 15% of 200 is 20 + 10 = 30." }],
+    faqs: [
+      { q: "How do I calculate a percentage of a number without a calculator?", a: "Find 10% by moving the decimal point one place left, then build up: 5% is half of that, 1% is a tenth. 15% of 200 is 20 + 10 = 30." },
+      { q: "Can a percentage be more than 100%?", a: "Yes. It just means the part is bigger than the whole you are comparing it with. 45 is 150% of 30, because 45 ÷ 30 = 1.5. Percentages above 100% are normal for growth, marks above a target, or a quantity compared with a smaller reference value." },
+      { q: "What is the difference between percent and percentage points?", a: "A percentage point is the plain arithmetic gap between two percentages. If a rate moves from 40% to 50%, it rose by 10 percentage points, which is a 25% increase relative to the starting 40%. News reports about interest rates and election polls usually mean percentage points." },
+      { q: "How do I undo a percentage discount?", a: "Divide by what is left, do not add the same percentage back. If a price is 800 after 20% off, the original was 800 ÷ 0.8 = 1,000. Adding 20% of 800 gives 960, which is wrong because the discount was taken off the larger original price." },
+      { q: "How do I turn a fraction or decimal into a percentage?", a: "Divide the top by the bottom, then multiply by 100: 3/8 = 0.375, which is 37.5%. A decimal works the same way — move the point two places right, so 0.045 is 4.5% and 1.25 is 125%." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["percentage-increase-calculator", "percentage-decrease-calculator", "percentage-change-calculator", "fraction-to-percentage-calculator", "discount-calculator", "profit-loss-calculator", "marks-percentage-calculator", "percentage-error-calculator"],
   },
   {
@@ -163,9 +171,17 @@ const percentage = group({ category: "math", engineModule: "math/percentage", ta
     howItWorks: [
       "Percentage difference uses the average of the two values as the base, so swapping them changes nothing: 10 and 20 differ by 10, the average is 15, and 10 ÷ 15 × 100 = 66.67% either way round.",
       "That is different from [[percentage-change-calculator]], where 10 → 20 is +100% but 20 → 10 is −50% because the starting point is different. Pick percentage difference when you are comparing two measurements, two quotes or two groups; pick percentage change when something moved over time.",
+      "Suppose two suppliers quote 50,000 and 55,000 for the same job. The gap is 5,000 and the average quote is 52,500, so the percentage difference is 5,000 ÷ 52,500 × 100 ≈ 9.52%. Calling it 10% would quietly treat the cheaper quote as the baseline — that is a percentage increase from 50,000, a different question with a different answer.",
     ],
     examples: [{ title: "10 and 20", inputs: { a: "10", b: "20" } }],
     assumptions: ["If both values are zero (or they cancel to an average of zero) the percentage is undefined and the tool says so."],
+    faqs: [
+      { q: "Which value goes in the denominator?", a: "Neither one on its own — the average of the two. That is the whole point of percentage difference: both values are treated as equally valid, so the answer is the same whichever order you type them in." },
+      { q: "How large can a percentage difference get?", a: "For two positive values it approaches, but never passes, 200%. If one value is 0 and the other is anything positive, the difference is exactly twice their average, giving 200%. Values of opposite sign can produce much larger figures because their average can be close to zero." },
+      { q: "When should I use percentage difference instead of percentage error?", a: "Use percentage difference when comparing two measurements or quotes and neither is known to be correct. Use [[percentage-error-calculator]] when one value is the accepted true value and you want to say how far your measurement was from it." },
+      { q: "Why is the answer not 100% for 10 and 20?", a: "Because 100% would mean measuring the gap of 10 against the smaller value, 10. Percentage difference measures it against the average, 15, giving 66.67%. The 100% figure answers a different question: how much 20 increased from 10." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["percentage-change-calculator", "percentage-increase-calculator", "percentage-decrease-calculator", "percentage-calculator", "average-calculator", "proportion-calculator"],
   },
 ]);
@@ -369,9 +385,17 @@ const numbers = group({ category: "math", engineModule: "math/numbers", tags: ["
     howItWorks: [
       "The mean adds the numbers and divides by the count. The median is the middle number once sorted, which makes it less sensitive to unusually large or small values. The mode is the value that appears most often; if every value is different there is no mode.",
       "Decimal values are summed exactly, so 0.1 + 0.2 + 0.3 gives 0.6 rather than 0.6000000000000001. If some values should count for more than others, use [[weighted-average-calculator]]. For exam marks across subjects see [[marks-percentage-calculator]].",
+      "Take the five scores 12, 15, 15, 18 and 20. They add to 80, so the mean is 80 ÷ 5 = 16; sorted, the middle score is 15, so the median is 15; 15 is also the mode, and the range is 20 − 12 = 8. Now replace the 20 with an outlier score of 100: the mean jumps to 32, but the median stays 15. That is why one extreme value can make the mean describe nobody in the group.",
     ],
     examples: [{ title: "Five test scores", inputs: { numbers: "12, 15, 15, 18, 20" } }],
     assumptions: ["Thousands separators aren't accepted inside the list (they would be read as list separators)."],
+    faqs: [
+      { q: "Should I use the mean or the median?", a: "Use the mean when every value should count in proportion, such as splitting a total bill equally. Prefer the median when a few extreme values would distort the picture — house prices and incomes are usually reported as medians for exactly this reason." },
+      { q: "Can the average be a number that is not in my list?", a: "Yes, often. The average of 10 and 15 is 12.5, which appears in neither value, and the median of an even-sized list is the average of the two middle values, so it can also fall between two entries." },
+      { q: "Can there be more than one mode?", a: "Yes. If two values tie for the highest frequency, both are modes — in 4, 4, 7, 7, 9 the modes are 4 and 7. If every value occurs once, there is no mode at all." },
+      { q: "How should I type large numbers?", a: "Write them without thousands separators: type 12500, not 12,500, because the comma would be read as separating 12 and 500. Spaces, commas and new lines all work as separators between values, and decimals and negative numbers are fine." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["weighted-average-calculator", "percentage-difference-calculator", "marks-percentage-calculator", "probability-calculator", "ratio-calculator", "standard-deviation-calculator"],
   },
   {
@@ -416,9 +440,17 @@ const numbers = group({ category: "math", engineModule: "math/numbers", tags: ["
       "Euclid's algorithm finds the HCF by repeatedly replacing the larger number with the remainder after dividing. HCF(48, 18): 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0, so the HCF is 6. The LCM follows from LCM = a × b ÷ HCF = 48 × 18 ÷ 6 = 144.",
       "The table shows each number's prime factorisation, which is the method taught in school: the HCF takes the lowest power of each shared prime, the LCM takes the highest power of every prime. Big numbers are handled exactly with integer arithmetic.",
       "The LCM is what you need to add fractions with different denominators — see [[fraction-calculator]] — and the HCF is what simplifies a ratio in [[ratio-calculator]].",
+      "Two everyday uses show the difference. To cut ribbons of 48 cm and 18 cm into equal pieces with nothing left over, the longest possible piece is the HCF, 6 cm. To find when two buses leaving every 12 and 18 minutes next depart together, you need the LCM: multiples of 12 and 18 first meet at 36, so they coincide every 36 minutes.",
     ],
     examples: [{ title: "12, 18 and 24", inputs: { numbers: "12 18 24" } }],
     assumptions: ["Only positive whole numbers are accepted.", "Co-prime numbers (HCF 1) are flagged in a note."],
+    faqs: [
+      { q: "Is HCF the same as GCD?", a: "Yes. HCF (highest common factor), GCD (greatest common divisor) and GCF (greatest common factor) are three names for the same number. This calculator shows it as HCF (GCD) so it matches whichever term your textbook uses." },
+      { q: "What does it mean if the HCF is 1?", a: "The numbers are co-prime: they share no common factor except 1, like 8 and 15. Their LCM is then simply their product, 120. Co-prime does not mean the numbers themselves are prime — 8 and 15 are both composite." },
+      { q: "Does HCF × LCM equal the product of the numbers?", a: "Only for two numbers: HCF(48, 18) × LCM(48, 18) = 6 × 144 = 864 = 48 × 18. It breaks down for three or more — 6, 10 and 15 have HCF 1 and LCM 30, but their product is 900." },
+      { q: "How are the HCF and LCM of three numbers found?", a: "Pairwise, in any order: HCF(12, 18, 24) is HCF(HCF(12, 18), 24) = HCF(6, 24) = 6, and the LCM combines the same way to give 72. The prime factorisation table shows why: lowest powers for the HCF, highest powers for the LCM." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["fraction-calculator", "ratio-calculator", "permutation-combination-calculator", "proportion-calculator", "time-and-work-calculator", "prime-factorization-calculator", "prime-number-checker"],
   },
   {
@@ -579,9 +611,17 @@ const motion = group({ category: "math", engineModule: "math/motion", tags: ["sp
     howItWorks: [
       "A car travelling at 60 km/h for 2.5 hours covers 60 × 2.5 = 150 km. To find the travel time over 150 km at 60 km/h, divide: 150 ÷ 60 = 2.5 hours, shown as 2:30:00.",
       "The speed units you pick set the units of the answer; the tool also shows the speed in km/h, m/s and mph using the exact conversion factors from the [[speed-converter]]. For average speed over a trip with several legs, add the distances and add the times, then divide — don't average the speeds. Related aptitude topics: [[time-and-work-calculator]] and [[proportion-calculator]].",
+      "Watch the time unit when solving for speed. Covering 240 km in 3 hours 20 minutes means the time is 3⅓ hours, not 3.20 hours, so the speed is 240 ÷ 3.333… = 72 km/h. Typing 3.2 would give 75 km/h. Convert minutes to a fraction of an hour first — 20 minutes is 20 ÷ 60 = 0.333… of an hour — or enter the time in minutes and let the units follow.",
     ],
     examples: [{ title: "60 km/h for 2.5 hours", inputs: { solve: "distance", distUnit: "km", timeUnit: "h", speed: "60", time: "2.5" } }],
     assumptions: ["Speed is assumed constant over the whole time."],
+    faqs: [
+      { q: "How do I convert km/h to m/s?", a: "Multiply by 5/18, which is the same as dividing by 3.6: 72 km/h × 5/18 = 20 m/s. Going the other way, multiply m/s by 18/5, so 15 m/s is 54 km/h. The 3.6 comes from 1,000 metres in a kilometre and 3,600 seconds in an hour." },
+      { q: "Why is average speed not the average of the two speeds?", a: "Because you spend longer travelling at the slower speed. Going 60 km at 60 km/h takes 1 hour and returning at 40 km/h takes 1.5 hours, so the average is 120 km ÷ 2.5 h = 48 km/h, not 50. Always divide total distance by total time." },
+      { q: "What does 1.5 hours mean in hours and minutes?", a: "One hour plus half an hour, so 1 hour 30 minutes — the .5 is a fraction of an hour, not 50 minutes. Similarly 2.25 hours is 2 hours 15 minutes, because 0.25 × 60 = 15." },
+      { q: "What speed unit goes with nautical miles?", a: "Nautical miles per hour, which is the knot used in shipping and aviation. If you pick nautical miles and hours here, the speed you enter and the speed you get back are in knots." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["speed-converter", "time-and-work-calculator", "proportion-calculator", "unit-converter", "fuel-economy-converter", "pace-calculator"],
   },
   {

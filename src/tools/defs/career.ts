@@ -4,6 +4,7 @@ import { amountField, currencyField, dateField, numberField, opts, percentField,
 const salary = group({ category: "career", engineModule: "career/salary", tags: ["salary", "pay"], commercialIntent: "high", disclaimer: "salary", affiliateProfile: { categories: ["jobs"] } }, [
   {
     id: "salary-increment-calculator",
+    lastModified: "2026-12-26",
     icon: "trending-up",
     title: "Salary Increment Calculator",
     h1: "Salary Increment Calculator",
@@ -26,9 +27,15 @@ const salary = group({ category: "career", engineModule: "career/salary", tags: 
     howItWorks: [
       "A 10% increment on 600,000 a year gives 600,000 × 1.10 = 660,000, or 55,000 a month. Project several years and each year's raise applies to the already-raised salary, so three 10% raises total 33.1%, not 30%.",
       "Increments are often quoted on basic pay or on CTC, which can lead to different take-home changes. Enter the figure the percentage actually applies to. To work out the percentage from two salaries use [[salary-hike-percentage-calculator]]; for take-home after tax see [[ctc-to-take-home-calculator]]; to compare offers use [[salary-comparison-calculator]]. The general method is the [[percentage-increase-calculator]].",
+      "A monthly example: ₹50,000 a month with an 8% increment becomes ₹54,000, which is ₹48,000 more over a year. If the same 8% repeats, the second year takes you to ₹58,320, because each increment applies to the already-raised salary. That compounding is why the projection above grows faster than simply adding 8% of the original salary each year."
     ],
     examples: [{ title: "10% on 600,000 a year, 2 years", inputs: { period: "annual", salary: "600000", pct: "10", years: "2", currency: "" } }],
     assumptions: ["Gross figures. Tax and deductions aren't applied.", "Amounts are rounded to two decimals."],
+    faqs: [
+      { q: "Is my increment on basic pay, CTC or take-home?", a: "It depends on your company's letter, and it changes the answer. A 10% increment on basic pay when basic is 40% of a ₹12 lakh CTC adds ₹48,000 a year — only 4% of CTC. Enter the figure the percentage actually applies to, not the biggest number on your offer letter." },
+      { q: "Why does my in-hand salary rise by less than the increment?", a: "Because deductions rise with pay: employee PF is a percentage of basic, and a higher salary may push more income into higher tax slabs. A 10% gross hike often becomes a smaller percentage rise in monthly take-home. The [[ctc-to-take-home-calculator]] shows the net effect." },
+      { q: "How do I judge whether a hike beats inflation?", a: "Compare it with price rises. An 8% hike in a year of 6% inflation is a real gain of about 1.9% in purchasing power (1.08 ÷ 1.06 − 1). A hike below inflation means your salary buys less than last year, even though the number went up — see the [[inflation-calculator]]." },
+    ],
     relatedTools: ["salary-hike-percentage-calculator", "salary-comparison-calculator", "ctc-to-take-home-calculator", "percentage-increase-calculator", "hourly-to-salary-calculator"],
   },
   {
@@ -210,6 +217,7 @@ const time = group({ category: "career", engineModule: "career/time", tags: ["em
 const ctc = group({ category: "career", engineModule: "career/ctc", tags: ["ctc", "tax", "india"], commercialIntent: "high", disclaimer: "tax", affiliateProfile: { categories: ["tax", "jobs"] }, reviewal: "periodic" }, [
   {
     id: "ctc-to-take-home-calculator",
+    lastModified: "2026-12-26",
     icon: "wallet",
     title: "CTC to Take-Home Salary Calculator (India)",
     h1: "CTC to Take-Home Salary Calculator (India, New Tax Regime)",
@@ -252,7 +260,12 @@ const ctc = group({ category: "career", engineModule: "career/ctc", tags: ["ctc"
       ],
       note: "Checked against published summaries on the date shown; the official portal is the authority. Slabs, rebate and deductions change with each Union Budget.",
     },
-    faqs: [{ q: "Why is my payslip different?", a: "Payslips include company-specific components, different PF treatment, variable-pay timing, employer NPS, reimbursements and TDS adjustments over the year. This tool uses simple, stated assumptions." }],
+    faqs: [{ q: "Why is my payslip different?", a: "Payslips include company-specific components, different PF treatment, variable-pay timing, employer NPS, reimbursements and TDS adjustments over the year. This tool uses simple, stated assumptions." },
+      { q: "Why does variable pay make my monthly salary lower than this estimate?", a: "Because CTC includes the full variable component, but it is usually paid quarterly or yearly and may be paid below 100% depending on performance. This estimate spreads it evenly across months. If a large part of your CTC is variable, your regular monthly credit will be lower and the payouts will arrive as lump sums." },
+      { q: "What parts of CTC never reach my bank account?", a: "Employer PF, gratuity accrual and employer-paid insurance are the usual ones. They are real costs to the company and real benefits to you, but they are not monthly cash. Enter them under other employer-paid benefits so the estimate strips them out of gross pay." },
+      { q: "Should I choose the old tax regime instead?", a: "This calculator models the new regime only. The old regime can work out better if you claim large deductions such as HRA, home-loan interest and 80C investments, but it has higher slab rates and a smaller standard deduction. Compare both with your actual deductions before declaring a regime to your employer." },
+      { q: "How much difference does the PF option make?", a: "A lot at higher salaries. On an ₹18 lakh CTC with 40% basic, PF on the full basic is ₹86,400 a year from you and the same from the employer, against ₹21,600 each on the ₹15,000 monthly ceiling. Full-basic PF lowers monthly take-home but builds a bigger retirement corpus." }
+    ],
     relatedTools: ["salary-hike-percentage-calculator", "salary-increment-calculator", "salary-comparison-calculator", "hourly-to-salary-calculator", "sip-calculator", "emi-calculator", "loan-affordability-calculator"],
   },
 ]);

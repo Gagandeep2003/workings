@@ -55,6 +55,16 @@ export function readMonetizationConfig(env: Record<string, string | undefined> =
   };
 }
 
+/**
+ * The configured AdSense publisher id, whether or not ads are switched on yet.
+ * ads.txt and the google-adsense-account verification meta need the id during
+ * AdSense site review, before ADS_ENABLED is turned on.
+ */
+export function adsensePublisherId(env: Record<string, string | undefined> = process.env): string {
+  const publisher = clean(env.ADSENSE_PUBLISHER_ID);
+  return PUBLISHER_RE.test(publisher) ? publisher : "";
+}
+
 let cached: MonetizationConfig | null = null;
 export function getMonetization(): MonetizationConfig {
   return (cached ??= readMonetizationConfig());

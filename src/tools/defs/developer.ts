@@ -4,6 +4,7 @@ import { dateField, numberField, opts, selectField, textField, textareaField, ti
 const dev = group({ category: "developer", engineModule: "developer/json", tags: ["developer", "browser-only"], shareable: false, commercialIntent: "medium", adProfile: "minimal", affiliateProfile: { categories: ["developer-tools"], maxItems: 1 } }, [
   {
     id: "json-formatter",
+    lastModified: "2026-12-26",
     icon: "braces",
     title: "JSON Formatter",
     h1: "JSON Formatter and Beautifier",
@@ -29,7 +30,13 @@ const dev = group({ category: "developer", engineModule: "developer/json", tags:
     ],
     examples: [{ title: "A small object", inputs: { json: '{"name":"Ada","skills":["math","code"],"score":1.0}', indent: "2", sort: "no" } }],
     assumptions: ["Input is limited to 5 MB.", "Comments and trailing commas are not valid JSON and are reported as errors."],
-    faqs: [{ q: "Is my JSON uploaded anywhere?", a: "No. It is processed in your browser tab and discarded when you close or refresh the page." }],
+    faqs: [
+      { q: "Is my JSON uploaded anywhere?", a: "No. It is processed in your browser tab and discarded when you close or refresh the page." },
+      { q: "Why does it reject trailing commas and single quotes?", a: "Because neither is valid JSON, even though JavaScript allows both. Keys and strings must use double quotes and there can be no comma after the last item. The error message gives the line and column so you can fix the exact spot." },
+      { q: "Does formatting change my data?", a: "Only whitespace outside strings changes, plus key order if you switch sorting on. Numbers are copied exactly as written, so 1.0 stays 1.0 and a long ID such as 12345678901234567890 is not rounded the way a JavaScript round trip would round it." },
+      { q: "What does sorting keys do, and when is it useful?", a: "It writes object keys in alphabetical order at every level. That makes two versions of the same payload easy to compare in a diff, but leave it off when the original order carries meaning for whoever reads the file." },
+      { q: "My JSON has the same key twice. What happens?", a: "Duplicate keys are flagged rather than silently dropped, because most parsers keep only the last value and the earlier one is lost. Fix the duplication at the source if the data matters." },
+    ],
     relatedTools: ["json-validator", "json-minifier", "base64-encode-decode", "url-encode-decode", "jwt-decoder", "html-formatter", "text-diff-checker"],
   },
   {
@@ -314,6 +321,7 @@ const web = group({ category: "developer", engineModule: "developer/web", tags: 
 const text = group({ category: "developer", engineModule: "developer/text", tags: ["text", "browser-only"], shareable: false, commercialIntent: "low", adProfile: "minimal" }, [
   {
     id: "word-counter",
+    lastModified: "2026-12-26",
     icon: "type",
     title: "Word Counter",
     h1: "Word Counter and Character Counter",
@@ -331,9 +339,16 @@ const text = group({ category: "developer", engineModule: "developer/text", tags
     howItWorks: [
       "Words follow the convention used by word processors: don't, stop-gap, 3.5 and 1,000 each count as one word, while a spaced dash separates words. Characters are counted as users see them, so an emoji or an accented letter made of two code points counts once. For languages written without spaces (Chinese, Japanese, Thai) the browser's dictionary-based segmenter is used.",
       "Reading time uses about 238 words per minute, the average silent-reading speed reported for adults in English, and speaking time uses 150 words per minute; both vary a lot between people. The list of most frequent words skips very common words. To change capitalisation use the [[case-converter]]; for formatted code see the [[html-formatter]] and [[json-formatter]].",
+      "For a limit, check which count the limit uses before trimming. A 1,000-word article takes a little over four minutes to read silently at the speed assumed here, but nearer seven minutes to read aloud — the gap that catches people preparing talks and videos. If a form caps characters, paste the final text in and watch the character count, because headings, captions and references are easy to forget.",
     ],
     examples: [{ title: "A short passage", inputs: { text: "Hello world! This is a test.\n\nSecond paragraph here." } }],
     assumptions: ["Counts can differ slightly from other tools because word boundaries are a matter of convention."],
+    faqs: [
+      { q: "How are hyphenated words, contractions and numbers counted?", a: "Following word-processor convention, don't, stop-gap, 3.5 and 1,000 each count as one word. A dash with spaces around it separates words instead of joining them." },
+      { q: "What is the difference between characters with and without spaces?", a: "The with-spaces count includes every space and line break, which is what most form and social-media limits use. The without-spaces count is sometimes asked for in academic and translation work. Both are shown so you can match the rule you were given." },
+      { q: "How are reading and speaking times worked out?", a: "Reading time assumes about 238 words per minute for silent reading and speaking time about 150 words per minute. Treat both as planning estimates — technical text, slides and a slow delivery all take longer." },
+      { q: "Does it work for Chinese, Japanese or Thai text?", a: "Yes. Those languages are written without spaces, so the browser's dictionary-based segmenter is used to find word boundaries instead of splitting on spaces." },
+    ],
     relatedTools: ["case-converter", "regex-tester", "html-formatter", "json-formatter", "url-encode-decode", "markdown-previewer"],
   },
   {

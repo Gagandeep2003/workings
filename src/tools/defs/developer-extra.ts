@@ -263,6 +263,7 @@ const data = group(dev("developer/data"), [
 const random = group(dev("developer/random"), [
   {
     id: "password-generator",
+    lastModified: "2026-12-26",
     icon: "key-round",
     title: "Password Generator",
     h1: "Random Password Generator",
@@ -299,6 +300,10 @@ const random = group(dev("developer/random"), [
       { q: "How long should a password be?", a: "For important accounts use at least 16 characters and a unique password per site. Longer is better than adding more symbol types." },
       { q: "Why avoid look-alike characters?", a: "Characters such as I, l, 1, O and 0 are easy to confuse when you must read or type a password. Excluding them slightly shrinks the pool, so add a few characters." },
       { q: "Are the passwords stored or logged?", a: "No. They exist only in this page until you close or reload it." },
+      { q: "A website rejects some symbols. How do I match its rules?", a: "Type the symbols the site allows into the “Symbols to use” field and generate again. If a site bans symbols entirely, switch symbols off and add extra characters to make up the strength." },
+      { q: "Can I generate passwords for several accounts at once?", a: "Yes, up to 20 at a time. Give every account a different one and save each straight into your password manager — reusing one strong password everywhere means a single leaked site exposes the rest." },
+      { q: "Is a longer password with fewer character types still strong?", a: "Length usually wins. Each extra character multiplies the number of guesses needed, so a 20-character password from letters and digits can be stronger than a 12-character one that also uses symbols. The strength figure in bits lets you compare settings directly." },
+      { q: "What does the strength in bits actually mean?", a: "It is the size of the search space: a password of about 100 bits would need roughly 2^100 guesses to brute-force. That estimate only holds because these passwords are genuinely random; a password built from a name, date or word with substitutions is far easier to guess than its length suggests." },
     ],
     relatedTools: ["uuid-generator", "hash-generator", "base64-encode-decode", "jwt-decoder", "lorem-ipsum-generator"],
   },

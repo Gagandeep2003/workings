@@ -9,6 +9,7 @@ const tenure = [
 const loans = group({ category: "money", engineModule: "money/loans", tags: ["loan", "emi", "interest"], commercialIntent: "high", disclaimer: "finance", affiliateProfile: { categories: ["loans"] } }, [
   {
     id: "emi-calculator",
+    lastModified: "2026-12-26",
     icon: "landmark",
     title: "EMI Calculator",
     h1: "EMI Calculator (Loan, Home, Car, Personal)",
@@ -33,7 +34,11 @@ const loans = group({ category: "money", engineModule: "money/loans", tags: ["lo
     ],
     examples: [{ title: "10,00,000 at 8.5% for 20 years", inputs: { principal: "1000000", rate: "8.5", tenure: "20", tenureUnit: "years", currency: "INR" } }],
     assumptions: ["Fixed rate, equal monthly instalments, paid at the end of each month.", "Fees, insurance, taxes and prepayment charges are excluded."],
-    faqs: [{ q: "Does a lower EMI mean a cheaper loan?", a: "Not necessarily. A longer tenure lowers the EMI but increases total interest. Compare the total interest figure, not just the instalment." }],
+    faqs: [{ q: "Does a lower EMI mean a cheaper loan?", a: "Not necessarily. A longer tenure lowers the EMI but increases total interest. Compare the total interest figure, not just the instalment." },
+      { q: "What is the difference between a flat rate and a reducing-balance rate?", a: "A flat rate charges interest on the original loan amount for the whole term, even as you repay. On ₹1,00,000 for 3 years, 10% flat means ₹30,000 of interest, while 10% on a reducing balance costs about ₹16,162. Always compare the reducing-balance rate, which is what this calculator uses." },
+      { q: "What happens to my EMI if a floating interest rate rises?", a: "Depending on your loan agreement, the lender may raise the EMI, extend the remaining tenure, or do a mix of both. To estimate the new instalment, enter your outstanding balance, the new rate and the months still left. Check your sanction letter for which option applies to you." },
+      { q: "Is it better to prepay early or late in the loan?", a: "Early, usually. Interest is charged on the outstanding balance, and that balance is largest at the start, so a part-payment in year two saves more interest than the same payment in year fifteen. Check for prepayment charges first, and see the [[loan-prepayment-calculator]] for the numbers." }
+    ],
     relatedTools: ["amortization-schedule-calculator", "loan-interest-rate-calculator", "simple-interest-calculator", "compound-interest-calculator", "sip-calculator", "ctc-to-take-home-calculator", "loan-prepayment-calculator", "loan-affordability-calculator"],
   },
   {
@@ -92,6 +97,7 @@ const loans = group({ category: "money", engineModule: "money/loans", tags: ["lo
 const growth = group({ category: "money", engineModule: "money/growth", tags: ["investing", "interest"], commercialIntent: "high", disclaimer: "finance", affiliateProfile: { categories: ["investing"] } }, [
   {
     id: "simple-interest-calculator",
+    lastModified: "2026-12-26",
     icon: "coins",
     title: "Simple Interest Calculator",
     h1: "Simple Interest Calculator",
@@ -108,13 +114,20 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "50,000 at 8% for 3 years earns 50,000 × 8 × 3 ÷ 100 = 12,000, for a total of 62,000. For 6 months the time is 0.5 years, so the interest is 2,000. Days are converted by dividing by 365.",
       "Simple interest never compounds, so it understates what a savings account or a loan that compounds will really do. For interest on interest use the [[compound-interest-calculator]]; for a fixed deposit see [[fd-calculator]]; for loans that reduce over time use [[emi-calculator]].",
+      "A common slip is entering months where the formula wants years. ₹2,50,000 at 9% for 18 months is not 2,50,000 × 9 × 18 ÷ 100; the time is 1.5 years, so the interest is 2,50,000 × 9 × 1.5 ÷ 100 = ₹33,750 and the total is ₹2,83,750. Picking the right unit in the form avoids a twelve-fold error."
     ],
     examples: [{ title: "50,000 at 8% for 3 years", inputs: { principal: "50000", rate: "8", time: "3", unit: "years", currency: "" } }],
     assumptions: ["Days use a 365-day year.", "Interest is rounded to two decimal places."],
+    faqs: [
+      { q: "Why do flat-rate loans cost more than the rate suggests?", a: "Because the interest is worked out on the full original amount for every year, not on what you still owe. ₹1,00,000 at 10% flat for 3 years costs ₹30,000 in interest; the same loan on a reducing balance costs roughly ₹16,162. If a lender quotes a flat rate, convert it before comparing offers." },
+      { q: "How is interest for a few days calculated?", a: "Convert the days into a fraction of a year first. For 90 days at 12% on ₹50,000, the time is 90 ÷ 365 ≈ 0.247 years, so the interest is 50,000 × 12 × 0.247 ÷ 100 ≈ ₹1,479. This tool uses a 365-day year for day counts." },
+      { q: "When is simple interest actually used?", a: "Mostly for short-term informal lending, some overdue-payment charges, and school-style problems. Bank deposits and loans normally compound or reduce, so for those the [[compound-interest-calculator]] or [[emi-calculator]] will match your statement better." },
+    ],
     relatedTools: ["compound-interest-calculator", "fd-calculator", "emi-calculator", "rd-calculator", "inflation-calculator"],
   },
   {
     id: "compound-interest-calculator",
+    lastModified: "2026-12-26",
     icon: "chart-line",
     title: "Compound Interest Calculator",
     h1: "Compound Interest Calculator",
@@ -131,13 +144,20 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "10,000 at 5% for 10 years grows to 16,288.95 compounded yearly, 16,470.09 compounded monthly and 16,487.21 compounded continuously. More frequent compounding helps, but with diminishing returns — the jump from yearly to monthly is much bigger than from monthly to daily.",
       "The effective annual rate shows the true yearly growth after compounding, which is what lets you compare accounts that compound at different frequencies. Money added regularly isn't included here — see the [[sip-calculator]] and [[rd-calculator]] — and without compounding you'd use the [[simple-interest-calculator]]. To judge growth after inflation use the [[inflation-calculator]].",
+      "Compounding rewards patience more than timing. ₹1,00,000 growing at 12% a year is about ₹1,76,234 after 5 years, ₹3,10,585 after 10 and ₹9,64,629 after 20 — the last decade adds more than the first two combined. That is also why starting a [[sip-calculator|monthly investment]] a few years earlier can beat investing a larger amount later."
     ],
     examples: [{ title: "10,000 at 5% for 10 years, monthly", inputs: { principal: "10000", rate: "5", years: "10", freq: "12", currency: "" } }],
     assumptions: ["Constant rate; no deposits or withdrawals; taxes aren't deducted.", "Table shows up to the first 100 years."],
+    faqs: [
+      { q: "How long does money take to double?", a: "Divide 72 by the yearly rate for a quick estimate — the rule of 72. At 12% a year money doubles in about 6 years (72 ÷ 12); the exact figure is about 6.1 years. At 6% it takes roughly 12 years, which is why small rate differences matter over long periods." },
+      { q: "What is the effective annual rate?", a: "It is the true yearly growth once compounding inside the year is counted. A nominal 12% compounded monthly grows money by about 12.68% in a year, so its effective rate is 12.68%. Compare deposits by effective rate when they compound at different frequencies." },
+      { q: "Does compounding daily beat monthly by much?", a: "Only slightly. On ₹1,00,000 at 10% for 10 years, monthly compounding gives about ₹2,70,704 and daily about ₹2,71,791 — a difference of roughly ₹1,100. The rate itself and the number of years matter far more than squeezing in extra compounding periods." },
+    ],
     relatedTools: ["simple-interest-calculator", "sip-calculator", "fd-calculator", "cagr-calculator", "inflation-calculator", "rd-calculator", "lumpsum-calculator"],
   },
   {
     id: "sip-calculator",
+    lastModified: "2026-12-26",
     icon: "piggy-bank",
     title: "SIP Calculator",
     h1: "SIP Calculator (Systematic Investment Plan)",
@@ -154,13 +174,20 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "5,000 a month for 10 years at an assumed 12% a year puts in 6,00,000 and projects to about 11,61,695 — roughly 5,61,695 of growth — if each instalment is invested at the start of the month. Starting a year earlier or increasing the amount by 10% each year changes the result far more than small changes in the return you assume.",
       "Real returns vary year to year and are never guaranteed; fund costs, exit loads and taxes are not deducted. Treat the figure as a planning illustration. For one-off investments use the [[compound-interest-calculator]]; for fixed products see [[fd-calculator]] and [[rd-calculator]]; to turn a past result into a yearly rate use [[cagr-calculator]].",
+      "You can also work backwards from a goal. At an assumed 12% return, ₹5,000 a month for 15 years projects to about ₹25,22,880 on ₹9,00,000 invested, so a ₹25 lakh goal over 15 years needs roughly ₹4,955 a month. Change the monthly amount until the projected value meets your target, then sanity-check the return you assumed."
     ],
     examples: [{ title: "5,000 a month, 12%, 10 years", inputs: { monthly: "5000", rate: "12", years: "10", stepUp: "", timing: "start", currency: "INR" } }],
     assumptions: ["Constant return every month; no fees, tax or missed instalments.", "Maximum 50 years."],
+    faqs: [
+      { q: "What does a yearly step-up do to the result?", a: "It raises your monthly amount every year, so you invest more as your income grows. ₹5,000 a month stepped up by 10% a year for 10 years at an assumed 12% return invests about ₹9,56,245 and projects to roughly ₹16,87,163, against about ₹11,61,695 for a flat ₹5,000. Try it in the step-up field above." },
+      { q: "Can I pause or stop a SIP midway?", a: "Generally yes — a SIP is an instruction to invest, not a lock-in, and units you already bought stay invested if you pause. Some funds charge an exit load if you redeem soon after investing, and ELSS funds have a statutory lock-in, so check your fund's terms before stopping or withdrawing." },
+      { q: "Is the return shown here guaranteed?", a: "No. The calculator assumes the same return every month, but market returns arrive unevenly and some years are negative. Use a modest assumed return, look at the year-by-year table as an illustration, and remember that fund costs and tax on gains are not deducted here." },
+    ],
     relatedTools: ["compound-interest-calculator", "fd-calculator", "rd-calculator", "cagr-calculator", "inflation-calculator", "emi-calculator", "lumpsum-calculator"],
   },
   {
     id: "fd-calculator",
+    lastModified: "2026-12-26",
     icon: "vault",
     title: "FD Calculator",
     h1: "FD (Fixed Deposit) Calculator",
@@ -177,13 +204,21 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "A deposit of 1,00,000 at 7% for 5 years with quarterly compounding matures at about 1,41,477.82, an interest of 41,477.82. With yearly compounding it would be 1,40,255.17 and with simple interest 1,35,000 — compounding frequency matters more than most people expect.",
       "Banks differ in how they treat odd tenures and part-periods, and tax deducted at source (TDS) applies above set interest limits, so the receipt from your bank is the final word. For a recurring deposit use the [[rd-calculator]]; to compare with a market-linked plan try the [[sip-calculator]], and for the effect of inflation on the result see the [[inflation-calculator]].",
+      "A quick comparison: ₹2,00,000 at 7.1% for 3 years compounded quarterly matures at about ₹2,47,015, which is ₹47,015 of interest and an effective yearly growth of roughly 7.29%. Splitting a large deposit into a few FDs of different tenures — a ladder — keeps some money maturing every year instead of locking it all to one date."
     ],
     examples: [{ title: "1,00,000 at 7% for 5 years", inputs: { principal: "100000", rate: "7", tenure: "5", tenureUnit: "years", compounding: "4", currency: "INR" } }],
     assumptions: ["Cumulative deposit with interest paid at maturity; days use a 365-day year.", "No TDS or tax is deducted."],
+    faqs: [
+      { q: "What is the difference between cumulative and non-cumulative FDs?", a: "In a cumulative deposit the interest is added back and paid with the principal at maturity — that is what this calculator models. A non-cumulative deposit pays interest out monthly, quarterly or yearly, so it does not compound and the total interest is lower, but you get regular income." },
+      { q: "What happens if I break an FD early?", a: "Banks usually recalculate interest at the rate for the period actually completed and may charge a premature-withdrawal penalty, so you can receive noticeably less than the maturity figure. The exact penalty is in your deposit terms; keeping an emergency fund outside the FD avoids the situation." },
+      { q: "Is FD interest taxable?", a: "Yes, interest is taxed as income in the year it accrues or is received, depending on the method you follow, and banks may deduct TDS once interest crosses the limits set in law. This calculator shows the gross amount before any tax, so your net return will be lower if you are in a tax slab." },
+      { q: "Do senior citizens get higher FD rates?", a: "Many banks offer senior citizens a higher rate than the general public on the same tenure. If the deposit is for a parent, enter the senior-citizen rate from the bank's rate card here rather than the headline rate, and compare a few banks before booking." },
+    ],
     relatedTools: ["rd-calculator", "compound-interest-calculator", "simple-interest-calculator", "sip-calculator", "inflation-calculator", "cagr-calculator"],
   },
   {
     id: "rd-calculator",
+    lastModified: "2026-12-26",
     icon: "repeat",
     title: "RD Calculator",
     h1: "RD (Recurring Deposit) Calculator",
@@ -200,13 +235,20 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "Depositing 5,000 a month for 24 months at 6.5% with quarterly compounding gives a maturity of about 1,28,425.30 on 1,20,000 deposited. The first deposit earns interest for the full 24 months, the last for just one, so the average money is only invested for about half the term.",
       "Deposits are assumed to be made at the start of each month. Banks and post offices publish their own maturity tables and can differ slightly, so confirm with yours. Lump-sum deposits are covered by the [[fd-calculator]], and market-linked monthly investing by the [[sip-calculator]]; see [[compound-interest-calculator]] for the general idea.",
+      "Stretch the same habit further and the compounding shows: ₹10,000 a month for 5 years at 6.5% with quarterly compounding matures at about ₹7,09,908 on ₹6,00,000 deposited. Compare that with the [[sip-calculator]] at a higher assumed return, keeping in mind that the RD rate is fixed by the bank while market returns are not."
     ],
     examples: [{ title: "5,000 a month for 24 months at 6.5%", inputs: { monthly: "5000", rate: "6.5", tenure: "24", tenureUnit: "months", compounding: "4", currency: "INR" } }],
     assumptions: ["Equal monthly deposits at the start of each month, none missed.", "No tax is deducted."],
+    faqs: [
+      { q: "What if I miss an RD instalment?", a: "Banks and post offices may charge a late fee and the missed deposit earns interest for a shorter period, so the maturity amount falls below the figure shown here, which assumes every instalment is paid on time. Some banks also close the account after repeated defaults — check your account terms." },
+      { q: "RD or FD — which suits a lump sum?", a: "An FD is for money you already have; an RD builds a deposit from monthly income. Because RD instalments arrive gradually, the average balance is roughly half the final deposit, so an RD earns less interest than putting the same total into an FD on day one." },
+      { q: "Can I close an RD before maturity?", a: "Usually yes, but interest is typically recalculated for the period completed and a penalty may apply, similar to breaking an FD. If you might need the money soon, a shorter tenure or a savings account may serve you better than a long RD you have to break." },
+    ],
     relatedTools: ["fd-calculator", "sip-calculator", "compound-interest-calculator", "simple-interest-calculator", "inflation-calculator"],
   },
   {
     id: "cagr-calculator",
+    lastModified: "2026-12-26",
     icon: "spline",
     title: "CAGR Calculator",
     h1: "CAGR Calculator (Compound Annual Growth Rate)",
@@ -223,13 +265,20 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "An investment that grows from 10,000 to 25,000 over 5 years has a CAGR of (25,000 ÷ 10,000)^(1/5) − 1 = 20.11% a year. A value that doubles in 10 years has a CAGR of 7.18%, and at that rate would double again every 10 years.",
       "CAGR smooths a bumpy path into a single number, so it hides volatility and says nothing about money added or withdrawn along the way — for regular investing use the [[sip-calculator]]. To project forward from a known rate use the [[compound-interest-calculator]], and for a one-off change between two values without the time element use [[percentage-change-calculator]].",
+      "CAGR is also the fair way to compare investments held for different lengths of time. ₹50,000 growing to ₹80,000 in 4 years is a CAGR of about 12.47%, while ₹50,000 growing to ₹90,000 in 6 years is about 10.29% — the second made more money, but the first grew faster per year. If you added money along the way, CAGR alone is not enough, since it assumes a single starting amount."
     ],
     examples: [{ title: "10,000 → 25,000 in 5 years", inputs: { begin: "10000", end: "25000", years: "5" } }],
     assumptions: ["A starting value of zero or less is invalid; an ending value of zero gives −100%."],
+    faqs: [
+      { q: "Can CAGR be negative?", a: "Yes. If the ending value is smaller than the starting value, the CAGR is negative — for example, ₹10,000 falling to ₹8,000 over 2 years is a CAGR of about −10.6% a year. An ending value of zero gives −100%." },
+      { q: "How is CAGR different from the average of yearly returns?", a: "Averaging yearly percentages misleads. A rise of 50% followed by a fall of 50% averages to 0%, but ₹100 becomes ₹150 and then ₹75 — you have lost a quarter of your money. CAGR captures that: over those 2 years it is about −13.4% a year." },
+      { q: "Why does annualising a short period mislead?", a: "A 5% gain in one month annualises to a CAGR above 79%, which almost never repeats for a full year. CAGR is most meaningful over several years; for periods under a year, the plain total return is usually the honest number to quote." },
+    ],
     relatedTools: ["compound-interest-calculator", "sip-calculator", "percentage-change-calculator", "inflation-calculator", "fd-calculator", "lumpsum-calculator"],
   },
   {
     id: "inflation-calculator",
+    lastModified: "2026-12-26",
     icon: "flame",
     title: "Inflation Calculator",
     h1: "Inflation Calculator",
@@ -254,9 +303,15 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
     howItWorks: [
       "At 6% a year, something that costs 1,00,000 today costs about 1,79,085 in 10 years. Turned around, 1,00,000 received in 10 years buys only what 55,839 buys today — inflation quietly cuts its purchasing power by 44%.",
       "This calculator uses the single inflation rate you type; it doesn't pull official price-index data, because real inflation differs by country, year and type of spending. To compare a savings return with inflation see [[compound-interest-calculator]], [[fd-calculator]] and [[cagr-calculator]].",
+      "Inflation matters most for distant goals. A course that costs ₹10,00,000 today would cost about ₹25,18,170 in 12 years if fees rise 8% a year. So when you save for a goal, target the future cost, not today's price — and check whether your [[sip-calculator|monthly investment]] is sized for the larger number."
     ],
     examples: [{ title: "1,00,000 at 6% for 10 years", inputs: { mode: "future", amount: "100000", rate: "6", years: "10", start: "", end: "", currency: "" } }],
     assumptions: ["A constant inflation rate; you supply the rate (no CPI data is used)."],
+    faqs: [
+      { q: "What is a real return?", a: "It is your return after inflation. If an investment grows 9% in a year when prices rise 6%, your purchasing power grows by roughly 3% — more precisely 1.09 ÷ 1.06 − 1 ≈ 2.83%. A deposit earning less than inflation is losing value even though the balance rises." },
+      { q: "What inflation rate should I enter?", a: "Use the rate that matches what you are planning for. Overall consumer-price inflation is a starting point, but school fees, rent in a big city or medical costs can rise faster. Trying two or three rates — say 5%, 6% and 8% — shows how sensitive your goal is." },
+      { q: "My salary rose 5% — am I better off?", a: "Only if prices rose less than that. With 6% inflation, a 5% raise is a real cut of about 0.94% in purchasing power. Comparing your hike with inflation, using the [[salary-increment-calculator]] for the nominal figure, tells you whether you actually moved ahead." },
+    ],
     relatedTools: ["compound-interest-calculator", "fd-calculator", "sip-calculator", "cagr-calculator", "percentage-increase-calculator"],
   },
 ]);
@@ -264,6 +319,7 @@ const growth = group({ category: "money", engineModule: "money/growth", tags: ["
 const tax = group({ category: "money", engineModule: "money/tax", tags: ["tax", "gst"], commercialIntent: "medium", disclaimer: "tax", reviewal: "periodic", affiliateProfile: { categories: ["accounting"] } }, [
   {
     id: "gst-calculator",
+    lastModified: "2026-12-26",
     icon: "receipt",
     title: "GST Calculator",
     h1: "GST Calculator (Add or Remove GST)",
@@ -300,6 +356,12 @@ const tax = group({ category: "money", engineModule: "money/tax", tags: ["tax", 
       ],
       note: "The arithmetic is rate-independent; the dates and slab description above are only the context for the suggested rates.",
     },
+    faqs: [
+      { q: "How do I remove GST from an MRP or a bill total?", a: "Divide by 1 plus the rate instead of subtracting the percentage. A total of ₹1,180 at 18% GST is 1,180 ÷ 1.18 = ₹1,000 before tax, with ₹180 of GST. Taking 18% off ₹1,180 would give ₹967.60, which is wrong because the tax was charged on the smaller pre-tax price." },
+      { q: "Is GST charged before or after a discount?", a: "GST is generally charged on the price actually paid, so a discount shown on the invoice reduces the taxable value. An item listed at ₹2,000 with 10% off and 18% GST is billed on ₹1,800, giving ₹2,124 in total. Discounts given later, after supply, follow different rules — check with your accountant for those." },
+      { q: "CGST/SGST or IGST — does the total change?", a: "No, the total tax is the same; only how it is split between governments changes. A sale within one state splits the GST equally into CGST and SGST (or UTGST), while an inter-state sale charges it as IGST. This calculator shows both splits for the rate you enter." },
+      { q: "Can I claim the GST I pay back as input tax credit?", a: "A GST-registered business can generally claim credit for GST paid on purchases used for its taxable supplies, subject to conditions and proper invoices. A final consumer cannot. This tool only does the arithmetic on one amount; credit eligibility is a compliance question for your accountant." },
+    ],
     relatedTools: ["discount-calculator", "profit-loss-calculator", "percentage-increase-calculator", "percentage-calculator", "simple-interest-calculator", "ctc-to-take-home-calculator"],
   },
 ]);

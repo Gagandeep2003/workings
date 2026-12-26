@@ -7,6 +7,7 @@ import type { Faq, Paragraph, ToolDefinition } from "../types";
 const dates = group({ category: "everyday", engineModule: "everyday/dates", tags: ["dates", "calendar"] }, [
   {
     id: "age-calculator",
+    lastModified: "2026-12-26",
     icon: "cake",
     title: "Age Calculator",
     h1: "Age Calculator",
@@ -24,13 +25,21 @@ const dates = group({ category: "everyday", engineModule: "everyday/dates", tags
       "Born on 15 May 1990 and measured on 14 May 2024, a person is 33 years, 11 months and 29 days old — one day short of their 34th birthday. Years and months follow the calendar, so the length of each month is respected rather than assuming 30 days.",
       "People born on 29 February are treated as having their birthday on 28 February in non-leap years. All the arithmetic uses calendar dates only, with no clock times, so your time zone and daylight saving can never shift the answer by a day.",
       "To measure the gap between two other dates use [[days-between-dates-calculator]], or look ahead with [[days-until-date-calculator]]. For work history instead of age see [[experience-calculator]].",
+      "A frequent slip is to subtract the birth year from the current year and stop there. That overstates the age by one for everyone whose birthday is still ahead. If a form asks for age “as on” a particular date, enter that date as the second field rather than today's date — the answer can differ by a whole year around a birthday, which matters for exam and admission cut-offs.",
     ],
     examples: [{ title: "Born 15 May 1990, on 14 May 2024", inputs: { dob: "1990-05-15", asof: "2024-05-14" } }],
     assumptions: ["“Today” is your device's local date.", "Dates are Gregorian calendar dates."],
+    faqs: [
+      { q: "Why is my age one less than this year minus my birth year?", a: "Because that subtraction ignores whether your birthday has happened yet this year. Someone born in December 2000 is still 25 in January 2026, even though 2026 − 2000 = 26. This calculator counts whole years, months and days on the calendar, so it only turns a year older on the birthday itself." },
+      { q: "Can I work out someone's age on a specific date?", a: "Yes. Put that date in the “Age at date” field instead of leaving it empty. That is handy for eligibility rules with a cut-off date, school admissions, or checking how old a person was when a photograph was taken." },
+      { q: "What happens if I was born on 29 February?", a: "In years without a leap day, your birthday is treated as 28 February, so you turn a year older on that date. In leap years the real 29 February is used." },
+      { q: "What else does the result show besides years, months and days?", a: "It also gives your age in total days and weeks, the weekday you were born on, and how many days remain until your next birthday." },
+    ],
     relatedTools: ["days-between-dates-calculator", "days-until-date-calculator", "date-add-subtract-calculator", "experience-calculator", "working-days-calculator"],
   },
   {
     id: "days-between-dates-calculator",
+    lastModified: "2026-12-26",
     icon: "calendar-range",
     title: "Days Between Dates Calculator",
     h1: "Days Between Dates Calculator",
@@ -52,10 +61,17 @@ const dates = group({ category: "everyday", engineModule: "everyday/dates", tags
       "From 1 January 2024 to 1 January 2025 is 366 days because 2024 is a leap year. Normally you do not count the start date itself: 1 January to 2 January is 1 day. Choose “include the end date” when both days count, for example a hotel stay is nights but a conference is days.",
       "The calendar breakdown (years, months, days) uses whole months, so 31 January to 1 March in a leap year is 1 month and 1 day. The result also shows weekdays (Monday–Friday) in the range; for a precise working-day count that handles holidays use the [[working-days-calculator]].",
       "To count forward or back from a date use [[date-add-subtract-calculator]]; for time until a future date see [[days-until-date-calculator]].",
+      "Think of it like hotel nights versus event days. Checking in on Friday and out on Monday is three nights, which is the default difference. A workshop running Friday to Monday lasts four days, which is the inclusive count. Picking the wrong one is the usual reason two people get answers that differ by exactly one.",
     ],
     examples: [{ title: "Across a leap year", inputs: { start: "2024-01-01", end: "2025-01-01", include: "no" } }],
     assumptions: ["If the end date is before the start date the two are swapped and a note says so.", "Dates only — clock times and time zones are not involved."],
-    faqs: [{ q: "Does this count the start date?", a: "No by default: the difference between 1 and 2 January is one day. Switch on “include the end date” to count both days." }],
+    faqs: [
+      { q: "Does this count the start date?", a: "No by default: the difference between 1 and 2 January is one day. Switch on “include the end date” to count both days." },
+      { q: "Why is the answer one less than counting both dates on a calendar?", a: "The default counts the gap between the dates, not the dates themselves: Friday to the following Monday is a 3-day gap, even though four calendar dates are involved. Switch on “include the end date” when you want both the first and last day counted, for example the length of a conference or a course." },
+      { q: "Are leap days counted?", a: "Yes. The dates are converted to exact day numbers, so 29 February is included whenever it falls inside the range. That is why 1 January 2024 to 1 January 2025 comes to 366 days rather than 365." },
+      { q: "What if I enter the later date first?", a: "The two dates are swapped and a note tells you, so you still get the size of the gap instead of a negative number." },
+      { q: "Does it count working days or holidays?", a: "It reports weekdays (Monday to Friday) in the range, but it does not know your public holidays. For a business-day count with your own holiday list, use the [[working-days-calculator]]." },
+    ],
     relatedTools: ["days-until-date-calculator", "date-add-subtract-calculator", "working-days-calculator", "age-calculator", "experience-calculator", "notice-period-calculator", "time-duration-calculator"],
   },
   {
@@ -148,6 +164,7 @@ const zoneOptions = TIME_ZONES.map((z) => ({ value: z.id, label: z.label, group:
 const timezone = group({ category: "everyday", engineModule: "everyday/timezone", tags: ["time zone", "time"] }, [
   {
     id: "timezone-converter",
+    lastModified: "2026-12-26",
     icon: "globe",
     title: "Time Zone Converter",
     h1: "Time Zone Converter",
@@ -171,9 +188,16 @@ const timezone = group({ category: "everyday", engineModule: "everyday/timezone"
       "9:30 in India (UTC+05:30) on 15 January is 04:00 UTC, which is 23:00 on 14 January in New York (UTC−05:00) — so the date changes as well as the time. The tool always shows the date at the destination.",
       "Daylight saving makes some local times impossible or ambiguous. On the night US clocks spring forward, 02:30 does not exist; when they fall back, 01:30 happens twice. The tool tells you instead of guessing, and uses the earlier of two ambiguous times.",
       "The conversion uses your device's built-in IANA time-zone database, so it is accurate for past dates and near-future dates. For clock-independent timestamps see the [[unix-timestamp-converter]], and for pure date maths see [[date-add-subtract-calculator]].",
+      "For a call between India and North America, check the date as carefully as the hour. A 9:30 am start in Kolkata lands on the previous evening in New York, so an invitation that only mentions the time can easily put people on different days. Converting the exact date, rather than reusing last month's offset, also protects you around the weeks when clocks change.",
     ],
     examples: [{ title: "9:30 in Kolkata → New York", inputs: { date: "2026-01-15", time: "09:30", from: "Asia/Kolkata", to: "America/New_York" } }],
     assumptions: ["Uses your browser's time-zone data; far-future dates assume today's daylight-saving rules.", "A short list of widely used zones is offered rather than every zone in the database."],
+    faqs: [
+      { q: "Why did the date change, not just the time?", a: "Because the destination can still be on the previous calendar day, or already on the next one. A morning in India is the previous evening in New York, so the tool always shows the destination date alongside the time." },
+      { q: "Is the India–New York difference always the same?", a: "No. India does not use daylight saving, but the United States does, so the gap is 9½ hours when US clocks are on daylight time and 10½ hours when they are not. Always convert using the actual date of the meeting or flight." },
+      { q: "What happens with a time that does not exist, or happens twice?", a: "On the night clocks spring forward, an hour of local time is skipped; when they fall back, an hour repeats. The converter flags both cases instead of guessing, and for a repeated time it uses the earlier occurrence." },
+      { q: "Why choose a city or zone instead of typing EST or IST?", a: "Abbreviations are ambiguous and change with daylight saving — EST and EDT are different offsets for the same city. Choosing the zone lets the tool apply the right offset for the date you entered." },
+    ],
     relatedTools: ["unix-timestamp-converter", "date-add-subtract-calculator", "days-between-dates-calculator", "unit-converter", "working-days-calculator", "cron-expression-explainer"],
   },
 ]);
@@ -373,6 +397,7 @@ const allUnitOptions = UNIT_CATEGORIES.flatMap((c) => c.units.map((u) => ({ valu
 const general = group({ category: "everyday", engineModule: "everyday/convert", tags: ["conversion", "units"] }, [
   {
     id: "unit-converter",
+    lastModified: "2026-12-26",
     icon: "arrow-left-right",
     title: "Unit Converter",
     h1: "Unit Converter",
@@ -400,6 +425,12 @@ const general = group({ category: "everyday", engineModule: "everyday/convert", 
     ],
     examples: [{ title: "2 hours in minutes", inputs: { category: "time", value: "2", from: "h", to: "min" } }, { title: "1 GiB in MB", inputs: { category: "data", value: "1", from: "GiB", to: "MB" } }],
     assumptions: ["Switching category resets the two unit selections.", "Results are shown to up to 10 significant digits."],
+    faqs: [
+      { q: "What is the difference between MB and MiB?", a: "MB follows the decimal SI prefix, so 1 MB is 1,000,000 bytes. MiB is binary: 1 MiB is 1,048,576 bytes. That gap is why a drive sold as 500 GB appears as roughly 465 GiB in many operating systems — nothing is missing, the units differ." },
+      { q: "Why is temperature converted differently from length or weight?", a: "Length and weight convert by multiplying by a factor, because zero means the same in every unit. Temperature scales have different zero points, so the conversion needs an offset as well: 0 °C is 32 °F, not 0 °F." },
+      { q: "How long is a month or a year in the time category?", a: "Months and years do not have one fixed length, so the converter uses Gregorian averages — about 30.436875 days for a month and 365.2425 days for a year — and labels them as averages. For an exact span between two real dates, use the [[days-between-dates-calculator]]." },
+      { q: "Can I convert between categories, such as kilograms to litres?", a: "No, because that needs extra information such as density. Pick the category first, then the two units inside it. The dedicated pages such as [[length-converter]] and [[weight-converter]] explain each category in more depth." },
+    ],
     relatedTools: ["length-converter", "weight-converter", "temperature-converter", "volume-converter", "area-converter", "speed-converter", "data-storage-converter"],
   },
 ]);

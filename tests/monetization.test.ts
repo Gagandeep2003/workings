@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readMonetizationConfig } from "@/config/monetization";
+import { adsensePublisherId, readMonetizationConfig } from "@/config/monetization";
 import { ALLOWED_PROPS, createAdapter, sanitizeProps, trackEvent, configureAnalytics } from "@/lib/analytics";
 import { activeSponsors, adPlacementAllowed, affiliateCandidates, detectRegion, matchesRegion, maxAffiliateItems, pickAffiliates, sponsorCandidates, validateAffiliate, validateSponsor, allowedAdPlacements } from "@/lib/monetization/select";
 import type { AffiliateItem } from "@/config/affiliates";
@@ -29,6 +29,11 @@ describe("monetization is OFF by default", () => {
     expect(on.adsenseEnabled).toBe(true);
     expect(on.adsenseSlots.top).toBe("1234567890");
     expect(on.adsenseSlots.footer).toBeUndefined();
+  });
+  it("publisher id is readable for ads.txt/verification before ads are switched on", () => {
+    expect(adsensePublisherId({})).toBe("");
+    expect(adsensePublisherId({ ADSENSE_PUBLISHER_ID: "pub-bad" })).toBe("");
+    expect(adsensePublisherId({ ADSENSE_PUBLISHER_ID: "ca-pub-1234567890123456" })).toBe("ca-pub-1234567890123456");
   });
   it("analytics needs a provider and its identifier", () => {
     expect(readMonetizationConfig({ ANALYTICS_ENABLED: "true" }).analyticsEnabled).toBe(false);

@@ -355,7 +355,8 @@ details.result__details[open] > summary::before { transform: rotate(45deg); }
 /* ---------- Footer ---------- */
 .site-footer { margin-top: var(--s-16); border-top: 1px solid var(--border); background: var(--surface); padding: var(--s-10) 0 var(--s-8); }
 .footer-grid { display: grid; gap: var(--s-8); }
-@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+@media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 1100px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
 .footer-about p { color: var(--text-2); font-size: var(--fs-base); margin-top: var(--s-3); max-width: 28rem; }
 .site-footer h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: var(--s-3); }
 .site-footer ul { list-style: none; display: grid; gap: 2px; }

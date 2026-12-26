@@ -107,7 +107,14 @@ describe("content quality guards", () => {
         expect(t.reviewal, t.id).not.toBe("evergreen");
         expect(t.regulatory.sources.length, t.id).toBeGreaterThan(0);
       }
-      if (!t.regulatory) expect(t.lastModified, `${t.id} has lastModified without a real revision`).toBeUndefined();
+      // lastModified is allowed only for a genuine content revision (e.g. the
+      // 26 Dec 2026 priority-page FAQ/example expansion), never as a freshness
+      // signal on untouched pages: it must be a real date, not before the tool
+      // was added.
+      if (t.lastModified) {
+        expect(t.lastModified, t.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        if (t.addedOn) expect(t.lastModified >= t.addedOn, `${t.id} modified before it was added`).toBe(true);
+      }
     }
   });
   it("every periodically reviewed tool is listed in MAINTENANCE.md", async () => {

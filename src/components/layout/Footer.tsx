@@ -26,6 +26,21 @@ export function Footer({ showAd = true }: { showAd?: boolean }) {
                 <li><Link href="/tools"><strong>All tools (directory)</strong></Link></li>
               </ul>
             </nav>
+            <nav aria-labelledby="footer-popular">
+              <h2 id="footer-popular">Popular</h2>
+              <ul>
+                <li><Link href="/math/percentage-calculator">Percentage Calculator</Link></li>
+                <li><Link href="/money/emi-calculator">EMI Calculator</Link></li>
+                <li><Link href="/money/sip-calculator">SIP Calculator</Link></li>
+                <li><Link href="/money/gst-calculator">GST Calculator</Link></li>
+                <li><Link href="/everyday/age-calculator">Age Calculator</Link></li>
+                <li><Link href="/student/cgpa-to-percentage-calculator">CGPA to Percentage</Link></li>
+                <li><Link href="/exams/ssc-cgl-tier-1-score-calculator">SSC CGL Score Calculator</Link></li>
+                <li><Link href="/image-pdf/image-compressor">Image Compressor</Link></li>
+                <li><Link href="/math/prime-number-checker">Prime Number Checker</Link></li>
+                <li><Link href="/everyday/unit-converter">Unit Converter</Link></li>
+              </ul>
+            </nav>
             <nav aria-labelledby="footer-site">
               <h2 id="footer-site">Site</h2>
               <ul>

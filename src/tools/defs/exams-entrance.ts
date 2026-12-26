@@ -62,6 +62,7 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
   },
   {
     id: "jee-main-percentile-calculator",
+    lastModified: "2026-12-26",
     engineModule: "exams/percentile",
     icon: "chart-no-axes-column",
     title: "JEE Main Percentile Calculator",
@@ -104,6 +105,10 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
     faqs: [
       { q: "Can I find my JEE Main percentile from my marks?", a: "Not reliably. Marks map to different percentiles in different sessions and years, so a fixed table would be made up. You need your rank or the number of candidates who scored at or below you in your own session." },
       { q: "Where do I find the number of candidates in my session?", a: "The NTA publishes session-wise statistics with the results. Use the figure for the same session as your score." },
+      { q: "What is the difference between percentile and percentage?", a: "A percentage is your marks out of the maximum. A percentile is about other candidates: the 99th percentile means about 99% of your session scored at or below you. The two numbers are rarely close, so never read one as the other." },
+      { q: "Which candidate total should I enter — my session or the whole exam?", a: "Your session (shift) only, because the NTA definition is computed within each session. Using the total across all shifts gives a percentile that does not match how the result was produced." },
+      { q: "What happens when candidates tie on the same score?", a: "Tied candidates share the same percentile, because the formula counts everyone scoring equal to or lower than you. That is why converting a percentile back to a rank gives an approximate, best-case rank rather than an exact one." },
+      { q: "Why is the percentile shown to so many decimal places?", a: "The NTA reports percentiles to seven decimal places because tiny differences separate large numbers of candidates. Rounding to two decimals can make quite different ranks look identical." },
     ],
     relatedTools: ["jee-main-marks-calculator", "cat-percentile-calculator", "percentage-calculator", "jee-advanced-marks-calculator", "marks-percentage-calculator"],
   },
@@ -156,6 +161,7 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
   },
   {
     id: "neet-ug-marks-calculator",
+    lastModified: "2026-12-26",
     icon: "stethoscope",
     title: "NEET UG Marks Calculator",
     h1: "NEET UG Marks Calculator (720 Marks)",
@@ -188,7 +194,13 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
       sources: [OFFICIAL.neet, { label: "NEET exam pattern (Careers360)", url: "https://medicine.careers360.com/articles/neet-exam-pattern" }, { label: "NEET marking scheme (Motion)", url: "https://motion.ac.in/blog/neet-marking-scheme/" }],
       note: "Scheme agrees across independent summaries; the official NTA bulletin could not be opened during review and remains the authority.",
     },
-    faqs: [{ q: "Does an unattempted NEET question lose marks?", a: "No. Only wrong answers carry a penalty (−1). Unattempted questions score zero." }],
+    faqs: [
+      { q: "Does an unattempted NEET question lose marks?", a: "No. Only wrong answers carry a penalty (−1). Unattempted questions score zero." },
+      { q: "How much does one wrong answer cost compared with a correct one?", a: "A correct answer earns 4 marks and a wrong one loses 1, so the swing between the two is 5 marks. Four wrong answers cancel the gain from one correct answer, which is why blind guessing across a whole subject rarely pays." },
+      { q: "Can this tell me my rank or whether I qualify?", a: "No. It adds up raw marks from your subject counts. Qualifying marks are declared by the NTA each year and ranks depend on every candidate's score, so neither can be derived from your marks alone. The [[neet-qualifying-cutoff-checker]] compares your marks with an official qualifying figure you supply." },
+      { q: "What should I enter in the qualifying marks box?", a: "Only the official qualifying marks for your category from the NTA result notice for your year. Leave it blank if you do not have that figure — the calculator does not store or guess cut-offs." },
+      { q: "What if a question is dropped or credited after challenges?", a: "Your official marks change with the final answer key. Recount correct and wrong answers for each subject against the revised key and calculate again rather than adjusting the total by hand." },
+    ],
     relatedTools: ["neet-qualifying-cutoff-checker", "jee-main-marks-calculator", "marks-percentage-calculator", "exam-score-calculator", "required-marks-calculator"],
   },
   {
@@ -233,6 +245,7 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
   },
   {
     id: "gate-marks-calculator",
+    lastModified: "2026-12-26",
     engineModule: "exams/gate",
     icon: "cpu",
     title: "GATE Marks Calculator",
@@ -267,10 +280,17 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
       sources: [OFFICIAL.gate, { label: "GATE 2026 marking scheme explained (Careers360)", url: "https://engineering.careers360.com/articles/gate-2026-marking-scheme-explained-negative-marking-total-marks" }, { label: "GATE 2026 marking scheme and negative marking (Physics Wallah)", url: "https://www.pw.live/news/gate-2026-results-marking-scheme-negative-marks-iit-guwahati" }],
       note: "Scheme agrees across independent summaries; the official GATE brochure is the authority.",
     },
+    faqs: [
+      { q: "Why is there no box for wrong MSQ or numerical answers?", a: "Because those question types carry no negative marking in the scheme modelled here, so a wrong MSQ or NAT answer changes nothing. Enter only the ones you got correct; the penalty boxes are for MCQs alone." },
+      { q: "Why does my total end in .33 or .67?", a: "MCQ penalties are fractions: a third of a mark for a wrong 1-mark question and two thirds for a wrong 2-mark question. Totals therefore often land on a third of a mark rather than a whole number." },
+      { q: "Are these my normalised marks or my GATE score?", a: "Neither. This is the raw total out of 100 from your answer counts. Papers held in several sessions are normalised first, and the score out of 1000 is then computed from published figures — use the [[gate-score-calculator]] for that step." },
+      { q: "What if the answer key changes after challenges?", a: "Recount your correct and wrong answers against the revised key and run the calculator again. A single changed MCQ can move raw marks by more than its face value once the penalty is added back." },
+    ],
     relatedTools: ["gate-score-calculator", "exam-score-calculator", "marks-percentage-calculator", "required-marks-calculator", "neet-ug-marks-calculator"],
   },
   {
     id: "gate-score-calculator",
+    lastModified: "2026-12-26",
     engineModule: "exams/gate",
     icon: "square-sigma",
     title: "GATE Score Calculator",
@@ -305,7 +325,13 @@ export const entranceTools = group({ category: "exams", engineModule: "exams/ent
       sources: [OFFICIAL.gate, { label: "GATE 2026 normalisation and score calculation (Physics Wallah)", url: "https://www.pw.live/news/gate-2026-normalisation-process-score-calculation-iit-guwahati" }, { label: "GATE score calculator explainer (Careers360)", url: "https://engineering.careers360.com/articles/gate-score-calculator-2026-how-calculate-marks-score-online" }],
       note: "The formula and the constants 350 and 900 agree across the sources checked. Mq and Mt are published per paper and are not embedded.",
     },
-    faqs: [{ q: "Why does my score differ from the official scorecard?", a: "The most common reasons are using raw instead of normalised marks, or Mq and Mt figures that do not belong to your paper, year or category. This tool is an estimate; the scorecard is the official result." }],
+    faqs: [
+      { q: "Why does my score differ from the official scorecard?", a: "The most common reasons are using raw instead of normalised marks, or Mq and Mt figures that do not belong to your paper, year or category. This tool is an estimate; the scorecard is the official result." },
+      { q: "Where do I find Mq and Mt for my paper?", a: "They are published with the results for your paper and year: Mq is the qualifying marks for your category and Mt is the average of the top 0.1% of candidates. The pre-filled numbers here are illustrative, so replace them before trusting the result." },
+      { q: "What score do the qualifying marks and the top average correspond to?", a: "By construction, marks equal to Mq give a score of 350 and marks equal to Mt give 900. Everyone else falls on the straight line between or beyond those anchors, with results capped at 1000." },
+      { q: "Should I enter raw marks or normalised marks?", a: "Use normalised marks if your paper was held in more than one session, because that is what the official formula is applied to. Entering raw marks from a multi-session paper is the most common reason an estimate disagrees with the scorecard." },
+      { q: "Can this predict my score before results are declared?", a: "Only roughly, and only if you guess Mq and Mt — which are not known until the results. Treat any pre-result figure as a what-if calculation, not a prediction." },
+    ],
     relatedTools: ["gate-marks-calculator", "marks-percentage-calculator", "exam-score-calculator", "percentage-calculator", "cat-score-calculator"],
   },
   {

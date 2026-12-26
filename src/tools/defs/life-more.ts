@@ -177,6 +177,13 @@ const planning = group({ category: "money", engineModule: "money/planning", tags
     ],
     examples: [{ title: "Income 1,00,000; 40% limit; 10,000 existing EMIs", inputs: { income: "100000", existing: "10000", share: "40", rate: "8.5", tenure: "20", tenureUnit: "years", currency: "INR" } }],
     assumptions: ["Fixed rate and equal monthly instalments over the chosen tenure.", "The income share is your own limit, not a lender's rule or an approval.", "Fees, insurance, down payment and property rules are not included."],
+    faqs: [
+      { q: "How much of my income should go to EMIs?", a: "There is no single safe number, but many households try to keep all EMIs together within about 35–45% of take-home pay, leaving room for rent, food, insurance and savings. The default 40% here is a starting point for your own limit, not a lender's rule — set it lower if your other fixed costs are high or your income varies month to month." },
+      { q: "Why does a longer tenure let me borrow more on the same EMI?", a: "Spreading repayment over more months means each instalment carries less principal, so the same EMI can service a bigger loan. The trade-off is total interest: stretching the example loan from 20 to 30 years raises the amount you can borrow by roughly a sixth, but the interest paid over the life of the loan grows far more. Compare both figures, not just the loan size." },
+      { q: "Does this tell me what a bank will actually approve?", a: "No. It estimates what your income can carry at the limit you set. A lender also checks credit history, job stability, existing obligations, the property's value and its own income-share rules, and may approve less — or occasionally more — than this estimate. Treat the result as a budget ceiling for your search, not an approval." },
+      { q: "How do existing EMIs affect how much I can borrow?", a: "They use up part of your EMI budget rupee for rupee. In the example, 10,000 of existing EMIs cuts the room for a new EMI from 40,000 to 30,000, which at 8.5% over 20 years reduces the affordable loan by roughly 11.5 lakh. Closing a small loan before applying can therefore raise eligibility by much more than the loan's balance." },
+    ],
+    lastModified: "2026-12-26",
     relatedTools: ["emi-calculator", "loan-prepayment-calculator", "amortization-schedule-calculator", "ctc-to-take-home-calculator", "loan-interest-rate-calculator"],
   },
 ]);

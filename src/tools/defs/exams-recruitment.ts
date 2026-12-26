@@ -9,6 +9,7 @@ const int = (id: string, label: string, max: number, extra: Record<string, unkno
 export const recruitmentTools = group({ category: "exams", engineModule: "exams/government", tags: ["exam", "india", "recruitment"], reviewal: "periodic", disclaimer: "exam", commercialIntent: "medium", affiliateProfile: { categories: ["exam-prep"], maxItems: 1 }, addedOn: ADDED }, [
   {
     id: "ssc-mts-score-calculator",
+    lastModified: "2026-12-26",
     icon: "clipboard-check",
     title: "SSC MTS Score Calculator",
     h1: "SSC MTS Score Calculator (2025 Pattern)",
@@ -40,6 +41,12 @@ export const recruitmentTools = group({ category: "exams", engineModule: "exams/
       sources: [{ label: "Staff Selection Commission — official notices (verify against the current notice)", url: "https://ssc.gov.in/" }, { label: "SSC MTS exam details (Mahendras, quoting the notification)", url: "https://www.mahendras.org/exams/ssc-mts" }, { label: "SSC MTS exam pattern (Physics Wallah)", url: "https://www.pw.live/ssc/exams/ssc-mts-exam-pattern" }],
       note: "Pattern agrees across independent summaries, one of which quotes the notification's negative-marking statement; the official notice is the authority.",
     },
+    faqs: [
+      { q: "Why does it only ask for wrong answers in Session II?", a: "Because negative marking applies only there: each wrong Session II answer costs 1 mark. Session I has no penalty, so only your correct count affects that part of the score." },
+      { q: "How is the 270 total split between the sessions?", a: "Session I carries 120 marks (40 questions at 3 marks each) and Session II carries 150 marks (50 questions at 3 marks each). The result table shows both sessions separately so you can see which one is holding your score back." },
+      { q: "Does a wrong answer in Session I reduce my marks?", a: "No, it simply earns nothing. An unattempted Session I question and a wrong one both score zero in this calculation, unlike Session II where a wrong answer subtracts a mark." },
+      { q: "Is this the score used for shortlisting?", a: "It is your raw score from the counts you enter. Session-wise requirements, any normalisation across shifts and cut-offs are decided by the Commission after the exam and are not modelled here, so check the official notice for your cycle." },
+    ],
     relatedTools: ["ssc-cgl-tier-1-score-calculator", "ssc-chsl-tier-1-score-calculator", "exam-score-calculator", "marks-percentage-calculator", "rrb-ntpc-group-d-score-calculator"],
   },
   {
