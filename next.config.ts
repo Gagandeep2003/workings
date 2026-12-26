@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { readMonetizationConfig } from "./src/config/monetization";
+import { LEGACY_REDIRECTS } from "./src/lib/legacy-redirects";
 
 /**
  * Security headers. The Content-Security-Policy is built from the same monetization switches as the app, so ad and
@@ -41,6 +42,12 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: false,
+  // Legacy /tools/<slug> and /calculators/... URLs that Google indexed in
+  // October 2026, permanently redirected to the current /<category>/<slug>
+  // pages. See src/lib/legacy-redirects.ts.
+  async redirects() {
+    return LEGACY_REDIRECTS;
+  },
   async headers() {
     const headers = [...securityHeaders];
     // The CSP is for production only: the development server needs eval for hot reloading.

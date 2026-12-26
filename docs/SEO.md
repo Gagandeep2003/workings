@@ -2,6 +2,7 @@
 
 * **Origin and URLs** — Canonical, Open Graph, structured-data, sitemap and robots URLs are built only from `https://www.workingslab.com` in `lib/site.ts`; Vercel preview and environment URLs cannot replace it. Paths are `/<category>/<slug>` (lowercase, no trailing slash, no query strings). `dynamicParams = false` means every other casing/path is a 404; Next.js
   redirects a trailing slash to the canonical form. One URL per tool (enforced: `slug === id`).
+* **Legacy redirects** — Google indexed the October 2026 URL formats (`/tools/<slug>`, `/calculators/<category>/<slug>`, renamed slugs such as `/tools/speed-calculator`) before pages moved to `/<category>/<slug>`. `lib/legacy-redirects.ts` permanently (308) redirects every legacy URL to its current page; `tests/legacy-redirects.test.ts` fails if a destination stops being a live page. When a tool is renamed, add its old `/tools/<slug>` there — never leave an indexed URL returning the not-found page.
 * **Metadata** — generated from the registry (`lib/seo.ts`): unique title/description, self-canonical, Open Graph + Twitter card (one shared 1200×630 image), `robots: index,follow`.
   `/search` is `noindex,follow` (internal search results). Preview deployments get both `noindex,follow` metadata and `Disallow: /` from `robots.ts` via `VERCEL_ENV`.
 * **Sitemap** — `app/sitemap.ts`, built from the registry. `lastmod` appears **only** where a real date exists (`regulatory.reviewedOn`, `lastModified`, legal-page revision date).
